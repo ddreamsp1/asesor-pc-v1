@@ -4,6 +4,7 @@ import { buildConfiguration } from "../logic/advisor.js";
 import { createStore } from "../logic/state.js";
 import { renderPcDiagram } from "./pc-diagram.js";
 import { renderComponentCard } from "./component-card.js";
+import { renderCartSummary } from "./cart-summary.js";
 
 const store = createStore({
   input: { ...presetsData.presets[0].input },
@@ -17,6 +18,7 @@ const summaryEl = document.getElementById("summary-box");
 const diagramEl = document.getElementById("pc-diagram");
 const selectorEl = document.getElementById("component-selector");
 const cardEl = document.getElementById("component-card");
+const cartEl = document.getElementById("shopping-cart");
 
 function renderPresets() {
   presetBarEl.innerHTML = presetsData.presets
@@ -168,6 +170,20 @@ function renderAll(state) {
 
   const activeEntry = categories.find((c) => c.cat === state.selectedCategory);
   renderComponentCard(cardEl, activeEntry?.item || null);
+
+  renderCartSummary(cartEl, {
+    result,
+    selectedCategory: state.selectedCategory,
+    onSelectCategory: (cat) => {
+      store.setState({ selectedCategory: cat });
+    },
+    onToggleGpu: () => {
+      const current = store.getState().input;
+      store.setState({
+        input: { ...current, want_gpu_now: !current.want_gpu_now }
+      });
+    }
+  });
 }
 
 renderPresets();
