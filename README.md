@@ -4,11 +4,11 @@
 
 Demo estática y privada (sin servidor, sin envío de datos ni consumo de tokens) para explorar piezas de ordenador de escritorio, su ubicación en un chasis ATX, trade-offs, ampliabilidad y reglas de compatibilidad.
 
-## Novedades de diseño y accesibilidad (WCAG AA)
+## Enfoque visual y de accesibilidad (WCAG AA)
 
-- **Design tokens (`src/styles/tokens.css`):** Variables semánticas de color, superficie, foco, tipografía, espaciado y radios, con contrastes verificados (>= 4.5:1 en texto normal) y soporte para `prefers-reduced-motion` y `prefers-contrast`.
-- **Flujo guiado en 3 pasos:** Divide la configuración en *1. Uso y base*, *2. Compatibilidad y legado* y *3. Revisión y presupuesto*, evitando formularios largos de golpe.
-- **Esquema SVG y controles accesibles:** Etiquetas semánticas, soporte de teclado (`Enter` / `Space` y `:focus-visible`), indicadores textuales además del color y regiones `aria-live="polite"` para actualizaciones dinámicas.
+- **Estética de producto limpia (`src/styles/tokens.css` y `src/styles/main.css`):** Superficies neutras claras (`#f5f5f7` / `#ffffff`), bordes sutiles, tipografía escalonada, amplio respiro visual y tarjetas de componente orientadas a qué aporta cada pieza y cómo encaja.
+- **Guía en 3 pasos + presets:** En lugar de un formulario técnico denso por piezas, parte de tu uso, compatibilidad heredada y presupuesto, manteniendo avisos de compatibilidad y trade-offs claros.
+- **Accesibilidad WCAG 2.1/2.2 AA:** Contrastes verificados (>= 4.5:1 en texto normal), navegación por teclado (`Tab`, `Enter`, `Space`), `:focus-visible`, etiquetas explícitas y regiones `aria-live="polite"`.
 
 ## Uso rápido
 

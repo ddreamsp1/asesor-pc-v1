@@ -1,62 +1,63 @@
 :root {
-  /* Paleta y superficies (contrastes verificados >= 4.5:1 en texto normal) */
-  --color-bg: #eef3f8;
+  /* Superficies y tipografia inspiradas en escaparate de producto limpio (WCAG AA >= 4.5:1) */
+  --color-bg: #f5f5f7;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f7f9fc;
-  --color-ink: #141d26;
-  --color-ink-muted: #435363;
-  --color-border: #c5d1de;
-  --color-border-strong: #5b6d80;
+  --color-surface-subtle: #fafafa;
+  --color-ink: #1d1d1f;
+  --color-ink-muted: #515154;
+  --color-border: #d2d2d7;
+  --color-border-strong: #6e6e73;
 
-  /* Acento principal (azul claro accesible con texto oscuro o blanco segun contexto) */
-  --color-accent: #0b5cab;
-  --color-accent-hover: #084887;
-  --color-accent-soft: #e6f1fc;
-  --color-accent-text-on-soft: #094580;
+  /* Acento azul producto con alto contraste */
+  --color-accent: #0066cc;
+  --color-accent-hover: #004c99;
+  --color-accent-soft: #eef5fc;
+  --color-accent-text-on-soft: #00468c;
   --color-on-accent: #ffffff;
 
-  /* Estados semánticos con borde y texto de alto contraste */
-  --color-ok-bg: #eaf6ee;
-  --color-ok-border: #236b3e;
-  --color-ok-text: #184f2d;
+  /* Estados semánticos con borde y texto accesibles */
+  --color-ok-bg: #eef7f1;
+  --color-ok-border: #1e6b3b;
+  --color-ok-text: #154d2a;
 
-  --color-warn-bg: #fff6e0;
-  --color-warn-border: #9a6700;
-  --color-warn-text: #5c3d00;
+  --color-warn-bg: #fff8e7;
+  --color-warn-border: #946200;
+  --color-warn-text: #593b00;
 
-  --color-err-bg: #fdecec;
+  --color-err-bg: #fef1f0;
   --color-err-border: #b42318;
   --color-err-text: #7a1912;
 
-  --color-info-bg: #e6f1fc;
-  --color-info-border: #0b5cab;
-  --color-info-text: #094580;
+  --color-info-bg: #eef5fc;
+  --color-info-border: #0066cc;
+  --color-info-text: #00468c;
 
-  /* Foco de teclado */
-  --focus-ring-color: #0b5cab;
+  /* Foco visible de teclado */
+  --focus-ring-color: #0066cc;
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  /* Tipografía */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  /* Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-size-xs: 0.78rem;
   --font-size-sm: 0.88rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.12rem;
-  --font-size-xl: 1.35rem;
+  --font-size-lg: 1.15rem;
+  --font-size-xl: 1.7rem;
   --line-height-base: 1.5;
 
-  /* Espaciado y geometría */
+  /* Espaciado y geometria generosa */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
+  --space-5: 22px;
+  --space-6: 28px;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
 
   --touch-target-min: 38px;
 }
@@ -64,9 +65,9 @@
 @media (prefers-contrast: more) {
   :root {
     --color-bg: #ffffff;
-    --color-border: #141d26;
+    --color-border: #1d1d1f;
     --color-border-strong: #000000;
-    --color-ink-muted: #141d26;
+    --color-ink-muted: #1d1d1f;
   }
 }
 

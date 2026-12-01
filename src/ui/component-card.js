@@ -14,8 +14,8 @@ export function renderComponentCard(container, item) {
   container.innerHTML = `
     <div class="card-header">
       <svg viewBox="0 0 48 48" role="img" aria-label="Icono de pieza ${item.name}">
-        <rect x="4" y="4" width="40" height="40" rx="8" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-width="2" />
-        <rect x="14" y="14" width="20" height="20" rx="4" fill="var(--color-accent)" />
+        <rect x="4" y="4" width="40" height="40" rx="10" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-width="1.5" />
+        <rect x="15" y="15" width="18" height="18" rx="4" fill="var(--color-accent)" />
       </svg>
       <div>
         <strong>${item.name}</strong><br />

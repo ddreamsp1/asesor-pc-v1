@@ -27,14 +27,14 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
           aria-label="Inspeccionar ${z.label}${marker}"
         >
           <rect
-            x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="6"
+            x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="7"
             fill="${bgFill}"
             stroke="${stroke}"
             stroke-width="${active ? "3" : "1.5"}"
           />
           <text
             x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 4}"
-            text-anchor="middle" font-size="11.5" font-weight="700"
+            text-anchor="middle" font-size="11.5" font-weight="600"
             fill="${textFill}"
           >${z.label}</text>
         </g>
@@ -49,20 +49,20 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
       aria-label="Esquema simplificado de zonas dentro de la torre ATX. Selecciona una zona para ver su ficha."
     >
       <rect
-        x="62" y="16" width="290" height="282" rx="10"
-        fill="var(--color-surface-subtle)"
-        stroke="var(--color-border-strong)"
-        stroke-width="2"
+        x="62" y="16" width="290" height="282" rx="12"
+        fill="var(--color-surface)"
+        stroke="var(--color-border)"
+        stroke-width="1.5"
       />
       <text
         x="207" y="36"
         text-anchor="middle" font-size="12" font-weight="700"
         fill="var(--color-ink)"
       >
-        Interior Torre ATX (zona seleccionada: ${selectedCategory.toUpperCase()})
+        Interior Torre ATX · Seleccionada: ${selectedCategory.toUpperCase()}
       </text>
       <rect
-        x="114" y="54" width="160" height="180" rx="6"
+        x="114" y="54" width="160" height="180" rx="8"
         fill="none" stroke="var(--color-border-strong)" stroke-dasharray="4 3"
       />
       <text
