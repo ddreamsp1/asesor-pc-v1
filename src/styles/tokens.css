@@ -1,0 +1,82 @@
+:root {
+  /* Paleta y superficies (contrastes verificados >= 4.5:1 en texto normal) */
+  --color-bg: #eef3f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f7f9fc;
+  --color-ink: #141d26;
+  --color-ink-muted: #435363;
+  --color-border: #c5d1de;
+  --color-border-strong: #5b6d80;
+
+  /* Acento principal (azul claro accesible con texto oscuro o blanco segun contexto) */
+  --color-accent: #0b5cab;
+  --color-accent-hover: #084887;
+  --color-accent-soft: #e6f1fc;
+  --color-accent-text-on-soft: #094580;
+  --color-on-accent: #ffffff;
+
+  /* Estados semánticos con borde y texto de alto contraste */
+  --color-ok-bg: #eaf6ee;
+  --color-ok-border: #236b3e;
+  --color-ok-text: #184f2d;
+
+  --color-warn-bg: #fff6e0;
+  --color-warn-border: #9a6700;
+  --color-warn-text: #5c3d00;
+
+  --color-err-bg: #fdecec;
+  --color-err-border: #b42318;
+  --color-err-text: #7a1912;
+
+  --color-info-bg: #e6f1fc;
+  --color-info-border: #0b5cab;
+  --color-info-text: #094580;
+
+  /* Foco de teclado */
+  --focus-ring-color: #0b5cab;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  --font-size-xs: 0.78rem;
+  --font-size-sm: 0.88rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.12rem;
+  --font-size-xl: 1.35rem;
+  --line-height-base: 1.5;
+
+  /* Espaciado y geometría */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --touch-target-min: 38px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-bg: #ffffff;
+    --color-border: #141d26;
+    --color-border-strong: #000000;
+    --color-ink-muted: #141d26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

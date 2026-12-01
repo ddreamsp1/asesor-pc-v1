@@ -6,10 +6,10 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
 
   const budgetLine =
     budget === null
-      ? `<span class="hint">Sin presupuesto fijado</span>`
+      ? `<span class="hint">Sin presupuesto fijado (opcional)</span>`
       : diffBudget >= 0
-        ? `<span class="budget-ok">Dentro del presupuesto (margen: +${diffBudget} EUR sobre ${budget} EUR)</span>`
-        : `<span class="budget-over">Supera el presupuesto en ${Math.abs(diffBudget)} EUR (presupuesto: ${budget} EUR)</span>`;
+        ? `<span class="budget-ok">[OK] Dentro del presupuesto (margen: +${diffBudget} EUR sobre ${budget} EUR)</span>`
+        : `<span class="budget-over">[Aviso] Supera el presupuesto en ${Math.abs(diffBudget)} EUR (presupuesto: ${budget} EUR)</span>`;
 
   const rowsHtml = activeItems
     .map((item) => {
@@ -17,10 +17,15 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
       const isSelected = selectedCategory === item.category;
       return `
         <li class="cart-item ${isSelected ? "is-selected" : ""}">
-          <button type="button" class="cart-item-btn" data-select-cat="${item.category}">
+          <button
+            type="button"
+            class="cart-item-btn"
+            data-select-cat="${item.category}"
+            aria-pressed="${isSelected}"
+          >
             <span class="cart-item-main">
               <strong>${item.name}</strong>
-              <span class="cart-item-cat">${item.category.toUpperCase()}</span>
+              <span class="cart-item-cat">Categoria: ${item.category.toUpperCase()}</span>
             </span>
             <span class="cart-item-price">${price} EUR</span>
           </button>
@@ -37,10 +42,10 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
   container.innerHTML = `
     <div class="cart-header">
       <div>
-        <strong>Carrito de componentes</strong>
+        <strong>Componentes incluidos</strong>
         <div class="hint">${activeItems.length} pieza(s) en la configuracion actual</div>
       </div>
-      <button type="button" id="cart-toggle-gpu-btn" class="secondary-btn">
+      <button type="button" id="cart-toggle-gpu-btn" aria-pressed="${gpuIncluded}">
         ${gpuActionLabel}
       </button>
     </div>

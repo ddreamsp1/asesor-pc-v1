@@ -2,8 +2,9 @@ export function renderComponentCard(container, item) {
   if (!item) {
     container.innerHTML = `
       <div class="alert info">
+        <span class="alert-badge">[Opcional]</span>
         <strong>Sin tarjeta grafica dedicada configurada.</strong>
-        Si marcas que quieres GPU o eliges un perfil con grafica dedicada, apareceran aqui sus detalles.
+        Si activas la GPU dedicada o eliges un perfil que la incluya, veras aqui su ubicacion, consumo y ampliacion.
       </div>
     `;
     return;
@@ -12,9 +13,9 @@ export function renderComponentCard(container, item) {
   const t = item.tradeoffs || {};
   container.innerHTML = `
     <div class="card-header">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="6" y="6" width="36" height="36" rx="6" fill="#e8f2fc" stroke="#0f6cbd" stroke-width="2" />
-        <rect x="15" y="15" width="18" height="18" rx="3" fill="#0f6cbd" />
+      <svg viewBox="0 0 48 48" role="img" aria-label="Icono de pieza ${item.name}">
+        <rect x="4" y="4" width="40" height="40" rx="8" fill="var(--color-accent-soft)" stroke="var(--color-accent)" stroke-width="2" />
+        <rect x="14" y="14" width="20" height="20" rx="4" fill="var(--color-accent)" />
       </svg>
       <div>
         <strong>${item.name}</strong><br />
