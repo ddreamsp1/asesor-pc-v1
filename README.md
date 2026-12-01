@@ -2,13 +2,13 @@
 
 # Asesor PC V1
 
-Demo estática y privada (sin servidor, sin envío de datos ni consumo de tokens) para explorar piezas de ordenador de escritorio, su ubicación en un chasis ATX, trade-offs, ampliabilidad y reglas de compatibilidad.
+Demo estática y privada (sin servidor, sin envío de datos ni consumo de tokens) para explorar piezas de ordenador de escritorio por fases, sin sobrecargar la pantalla inicial.
 
-## Enfoque visual y de accesibilidad (WCAG AA)
+## Cómo funciona la experiencia
 
-- **Estética de producto limpia (`src/styles/tokens.css` y `src/styles/main.css`):** Superficies neutras claras (`#f5f5f7` / `#ffffff`), bordes sutiles, tipografía escalonada, amplio respiro visual y tarjetas de componente orientadas a qué aporta cada pieza y cómo encaja.
-- **Guía en 3 pasos + presets:** En lugar de un formulario técnico denso por piezas, parte de tu uso, compatibilidad heredada y presupuesto, manteniendo avisos de compatibilidad y trade-offs claros.
-- **Accesibilidad WCAG 2.1/2.2 AA:** Contrastes verificados (>= 4.5:1 en texto normal), navegación por teclado (`Tab`, `Enter`, `Space`), `:focus-visible`, etiquetas explícitas y regiones `aria-live="polite"`.
+- **Fase 1 — Tu objetivo:** Eliges el uso principal (*Ofimática*, *IA en local* o *Juegos*) en tarjetas visuales grandes.
+- **Fase 2 — Ritmo de compra:** Decides si empiezas *Ya con lo esencial (ampliable)* o *Ir a por todas desde el día 1*.
+- **Fase 3 — Resultado y ajuste fino:** Ves el equipo recomendado, su esquema ATX, la ficha de cada pieza, el resumen de compra y un panel plegable para preferencias avanzadas (presupuesto, discos SATA, monitor DVI o lector óptico) y guardarraíles.
 
 ## Uso rápido
 

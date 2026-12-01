@@ -3,81 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asesor PC V1 - Configurador Guiado</title>
+    <title>Asesor PC - Configurador por Fases</title>
     <link rel="stylesheet" href="src/styles/tokens.css" />
     <link rel="stylesheet" href="src/styles/main.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="topbar-copy">
-          <span class="eyebrow">Arquitectura ATX · Demo local privada</span>
-          <h1>Un ordenador a tu medida, explicado con claridad.</h1>
-          <p class="subtitle">
-            Compara decisiones clave de uso, espacio, ruido y ampliacion sin listas interminables de piezas ni envio de datos.
-          </p>
-          <p class="disclaimer" role="note">
-            <strong>Aviso WIP (Work in Progress):</strong> proyecto en desarrollo con finalidad puramente demo para testear herramientas de IA; los precios, especificaciones y reglas son orientativos y pueden cambiar.
-          </p>
-        </div>
+    <header class="hero-header">
+      <div class="hero-inner">
+        <span class="eyebrow">Demo local privada · Sin servidor</span>
+        <h1>Tu equipo, paso a paso.</h1>
+        <p class="hero-subtitle">
+          Una decision por pantalla para entender que pieza necesitas, que implica y cuanto cuesta, sin formularios interminables.
+        </p>
+        <p class="disclaimer" role="note">
+          <strong>WIP (Work in Progress):</strong> finalidad puramente demo para testear herramientas de IA; precios, piezas y reglas son orientativos.
+        </p>
 
-        <div class="preset-bar" role="group" aria-label="Perfiles iniciales rapidos" id="preset-bar"></div>
+        <nav class="phase-nav" aria-label="Fases del configurador">
+          <button type="button" class="phase-pill" data-phase="1" id="phase-btn-1">1. Objetivo</button>
+          <button type="button" class="phase-pill" data-phase="2" id="phase-btn-2">2. Enfoque</button>
+          <button type="button" class="phase-pill" data-phase="3" id="phase-btn-3">3. Tu equipo</button>
+        </nav>
       </div>
     </header>
 
-    <main id="main-content" class="layout" tabindex="-1">
-      <section class="panel col-left" aria-labelledby="wizard-heading">
-        <div class="panel-header">
-          <span class="panel-kicker">Paso a paso</span>
-          <h2 id="wizard-heading">Define tu configuracion</h2>
-          <p class="hint">Elige como vas a usar el equipo y revisa las implicaciones reales antes de comprar.</p>
-        </div>
-
-        <nav class="stepper" aria-label="Pasos de configuracion">
-          <button type="button" class="step-btn" data-step="1" id="step-btn-1">1. Uso y base</button>
-          <button type="button" class="step-btn" data-step="2" id="step-btn-2">2. Compatibilidad</button>
-          <button type="button" class="step-btn" data-step="3" id="step-btn-3">3. Presupuesto</button>
-        </nav>
-
-        <div id="advisor-form" class="form-grid"></div>
-
-        <section class="sub-block" aria-labelledby="guardrails-heading">
-          <h3 id="guardrails-heading">Guardarril y supuestos</h3>
-          <div id="guardrails-box" class="alerts-box" aria-live="polite"></div>
-        </section>
-
-        <section class="sub-block" aria-labelledby="summary-heading">
-          <h3 id="summary-heading">Resumen tecnico y ampliabilidad</h3>
-          <div id="summary-box" class="summary-box" aria-live="polite"></div>
-        </section>
-      </section>
-
-      <div class="col-right">
-        <section class="panel" aria-labelledby="diagram-heading">
-          <div class="panel-header">
-            <span class="panel-kicker">Vista de producto</span>
-            <h2 id="diagram-heading">Ubicacion en torre ATX y detalle de pieza</h2>
-            <p class="hint">Selecciona una zona en el esquema o una pieza para ver su funcion, impacto y margen futuro.</p>
-          </div>
-          <div id="pc-diagram" class="diagram-container"></div>
-          <div id="component-selector" class="component-tabs" role="group" aria-label="Seleccionar pieza"></div>
-          <div id="component-card" class="card-container" aria-live="polite"></div>
-        </section>
-
-        <section class="panel cart-panel" aria-labelledby="cart-heading">
-          <div class="panel-header">
-            <span class="panel-kicker">Estimacion orientativa</span>
-            <h2 id="cart-heading">Resumen de compra</h2>
-          </div>
-          <div id="shopping-cart" aria-live="polite"></div>
-        </section>
-      </div>
+    <main id="main-content" class="stage-container" tabindex="-1">
+      <div id="stage-view" aria-live="polite"></div>
     </main>
 
     <footer class="footer-wip">
-      <span>WIP (Work in Progress) · Finalidad puramente demo para testear herramientas de IA · Ejecucion 100 % local en cliente.</span>
+      <span>WIP (Work in Progress) · Finalidad puramente demo para testear herramientas de IA · Ejecucion 100 % local.</span>
     </footer>
 
     <script type="module" src="src/ui/advisor-panel.js"></script>

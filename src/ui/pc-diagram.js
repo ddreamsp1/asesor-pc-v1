@@ -50,7 +50,7 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
     >
       <rect
         x="62" y="16" width="290" height="282" rx="12"
-        fill="var(--color-surface)"
+        fill="var(--color-surface-elevated)"
         stroke="var(--color-border)"
         stroke-width="1.5"
       />
@@ -59,7 +59,7 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
         text-anchor="middle" font-size="12" font-weight="700"
         fill="var(--color-ink)"
       >
-        Interior Torre ATX · Seleccionada: ${selectedCategory.toUpperCase()}
+        Torre ATX · Zona: ${selectedCategory.toUpperCase()}
       </text>
       <rect
         x="114" y="54" width="160" height="180" rx="8"

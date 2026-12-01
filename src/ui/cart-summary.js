@@ -6,10 +6,10 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
 
   const budgetLine =
     budget === null
-      ? `<span class="hint">Sin presupuesto fijado (opcional)</span>`
+      ? `<span class="hint">Sin limite de presupuesto fijado</span>`
       : diffBudget >= 0
-        ? `<span class="budget-ok">[OK] Dentro del presupuesto (margen: +${diffBudget} EUR sobre ${budget} EUR)</span>`
-        : `<span class="budget-over">[Aviso] Supera el presupuesto en ${Math.abs(diffBudget)} EUR (presupuesto: ${budget} EUR)</span>`;
+        ? `<span class="budget-ok">[OK] Dentro de presupuesto (+${diffBudget} EUR de margen sobre ${budget} EUR)</span>`
+        : `<span class="budget-over">[Aviso] +${Math.abs(diffBudget)} EUR por encima de tu presupuesto (${budget} EUR)</span>`;
 
   const rowsHtml = activeItems
     .map((item) => {
@@ -25,7 +25,7 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
           >
             <span class="cart-item-main">
               <strong>${item.name}</strong>
-              <span class="cart-item-cat">Categoria: ${item.category.toUpperCase()}</span>
+              <span class="cart-item-cat">${item.category.toUpperCase()}</span>
             </span>
             <span class="cart-item-price">${price} EUR</span>
           </button>
@@ -36,14 +36,14 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
 
   const gpuIncluded = Boolean(result.build?.gpu);
   const gpuActionLabel = gpuIncluded
-    ? "Quitar GPU dedicada (-520 EUR)"
-    : "Anadir GPU dedicada (+520 EUR)";
+    ? "Quitar GPU (-520 EUR)"
+    : "Anadir GPU (+520 EUR)";
 
   container.innerHTML = `
     <div class="cart-header">
       <div>
-        <strong>Componentes incluidos</strong>
-        <div class="hint">${activeItems.length} pieza(s) en la configuracion actual</div>
+        <strong>${activeItems.length} piezas seleccionadas</strong>
+        <div class="hint">Consumo base estimado: ~${result.totals?.estimated_watts ?? 0} W</div>
       </div>
       <button type="button" id="cart-toggle-gpu-btn" aria-pressed="${gpuIncluded}">
         ${gpuActionLabel}
@@ -59,9 +59,7 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
         <span>Total estimado</span>
         <strong>${totalEur} EUR</strong>
       </div>
-      <div class="cart-budget-row">
-        ${budgetLine}
-      </div>
+      <div>${budgetLine}</div>
     </div>
   `;
 

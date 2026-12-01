@@ -1,21 +1,19 @@
 :root {
-  /* Superficies y tipografia inspiradas en escaparate de producto limpio (WCAG AA >= 4.5:1) */
+  /* Paleta limpia de producto (contrastes verificados >= 4.5:1) */
   --color-bg: #f5f5f7;
   --color-surface: #ffffff;
-  --color-surface-subtle: #fafafa;
+  --color-surface-elevated: #fbfbfd;
   --color-ink: #1d1d1f;
   --color-ink-muted: #515154;
-  --color-border: #d2d2d7;
+  --color-border: #d8d8de;
   --color-border-strong: #6e6e73;
 
-  /* Acento azul producto con alto contraste */
   --color-accent: #0066cc;
   --color-accent-hover: #004c99;
   --color-accent-soft: #eef5fc;
-  --color-accent-text-on-soft: #00468c;
+  --color-accent-text: #00468c;
   --color-on-accent: #ffffff;
 
-  /* Estados semánticos con borde y texto accesibles */
   --color-ok-bg: #eef7f1;
   --color-ok-border: #1e6b3b;
   --color-ok-text: #154d2a;
@@ -37,29 +35,30 @@
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  /* Tipografia */
+  /* Tipografia escalonada */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-size-xs: 0.78rem;
-  --font-size-sm: 0.88rem;
+  --font-size-sm: 0.9rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.15rem;
-  --font-size-xl: 1.7rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.65rem;
+  --font-size-hero: 2.2rem;
   --line-height-base: 1.5;
 
-  /* Espaciado y geometria generosa */
+  /* Espaciado y radios */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 22px;
-  --space-6: 28px;
+  --space-5: 24px;
+  --space-6: 32px;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --touch-target-min: 38px;
+  --touch-target-min: 40px;
 }
 
 @media (prefers-contrast: more) {

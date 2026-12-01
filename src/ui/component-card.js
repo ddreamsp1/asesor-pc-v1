@@ -3,8 +3,8 @@ export function renderComponentCard(container, item) {
     container.innerHTML = `
       <div class="alert info">
         <span class="alert-badge">[Opcional]</span>
-        <strong>Sin tarjeta grafica dedicada configurada.</strong>
-        Si activas la GPU dedicada o eliges un perfil que la incluya, veras aqui su ubicacion, consumo y ampliacion.
+        <strong>Sin tarjeta grafica dedicada en esta configuracion.</strong>
+        Puedes anadirla desde el carrito o pasar a la fase de enfoque completo.
       </div>
     `;
     return;
@@ -19,7 +19,7 @@ export function renderComponentCard(container, item) {
       </svg>
       <div>
         <strong>${item.name}</strong><br />
-        <span class="hint">Precio estimado: ~${item.specs?.price_eur ?? "-"} EUR</span>
+        <span class="hint">Estimado: ~${item.specs?.price_eur ?? "-"} EUR</span>
       </div>
     </div>
 
@@ -27,7 +27,7 @@ export function renderComponentCard(container, item) {
       <div><strong>Donde va:</strong> ${item.location_in_case}</div>
       <div><strong>Para que sirve:</strong> ${item.what_it_does}</div>
       <div>
-        <strong>Como afecta al equipo:</strong>
+        <strong>Que implica:</strong>
         <ul class="tradeoff-list">
           <li><strong>Potencia:</strong> ${t.power || "-"}</li>
           <li><strong>Tamano:</strong> ${t.size || "-"}</li>
@@ -36,7 +36,7 @@ export function renderComponentCard(container, item) {
           <li><strong>Ruido:</strong> ${t.noise || "-"}</li>
         </ul>
       </div>
-      <div><strong>Ampliacion futura:</strong> ${item.upgrade_note}</div>
+      <div><strong>Ampliacion:</strong> ${item.upgrade_note}</div>
     </div>
   `;
 }
