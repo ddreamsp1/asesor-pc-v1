@@ -49,6 +49,16 @@ body {
   font-size: 0.9rem;
 }
 
+.disclaimer {
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  border-left: 3px solid var(--warn-border);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
 .preset-bar {
   display: flex;
   flex-wrap: wrap;
@@ -290,4 +300,11 @@ input[type="number"] {
 .budget-over {
   color: #a82825;
   font-weight: 600;
+}
+
+.footer-wip {
+  text-align: center;
+  padding: 12px 24px 20px;
+  color: var(--muted);
+  font-size: 0.82rem;
 }

@@ -1,3 +1,5 @@
+> **Aviso WIP (Work in Progress):** Este proyecto está en desarrollo con una finalidad puramente demo para testear herramientas de IA. Los precios, especificaciones y reglas son orientativos y están sujetos a cambios.
+
 # Asesor PC V1
 
 Demo estática y privada (sin servidor, sin envío de datos ni consumo de tokens) para explorar piezas de ordenador de escritorio, su ubicación en un chasis ATX, trade-offs, ampliabilidad y reglas de compatibilidad.
