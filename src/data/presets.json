@@ -1,0 +1,49 @@
+{
+  "presets": [
+    {
+      "id": "office-durable",
+      "label": "Ofimatica duradera sin GPU",
+      "description": "Enfocado en trabajo diario fluido, silencio, peso contenido y ampliabilidad sin tarjeta grafica dedicada.",
+      "input": {
+        "goal": "office",
+        "want_gpu_now": false,
+        "wants_upgradable": true,
+        "budget_eur": 900,
+        "prefer_light_quiet": true,
+        "legacy_sata_drives": 1,
+        "monitor_dvi_only": false,
+        "needs_optical_drive": false
+      }
+    },
+    {
+      "id": "mvp-local-ai",
+      "label": "MVP modular para IA local",
+      "description": "Base funcional hoy con margen para anadir RAM o una GPU dedicada mas adelante.",
+      "input": {
+        "goal": "local_ai",
+        "want_gpu_now": false,
+        "wants_upgradable": true,
+        "budget_eur": 1100,
+        "prefer_light_quiet": false,
+        "legacy_sata_drives": 0,
+        "monitor_dvi_only": false,
+        "needs_optical_drive": false
+      }
+    },
+    {
+      "id": "station-local-ai",
+      "label": "Estacion local para IA",
+      "description": "Configuracion orientada a ejecutar modelos en local con GPU dedicada y mayor holgura de memoria y refrigeracion.",
+      "input": {
+        "goal": "local_ai",
+        "want_gpu_now": true,
+        "wants_upgradable": true,
+        "budget_eur": 1650,
+        "prefer_light_quiet": false,
+        "legacy_sata_drives": 0,
+        "monitor_dvi_only": false,
+        "needs_optical_drive": false
+      }
+    }
+  ]
+}

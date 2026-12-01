@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asesor PC V1 - Arquitectura y Ubicacion</title>
+    <link rel="stylesheet" href="src/styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Asesor de Ordenador de Escritorio (V1)</h1>
+        <p class="subtitle">
+          Demo local sin servidor ni envio de datos: explora piezas, ubicacion en torre ATX, ampliabilidad y trade-offs.
+        </p>
+      </div>
+      <div class="preset-bar" id="preset-bar" aria-label="Perfiles iniciales"></div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">1. Tu uso y preferencias</h2>
+        <div id="advisor-form" class="form-grid"></div>
+        <div id="guardrails-box" class="alerts-box"></div>
+        <div id="summary-box" class="summary-box"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="diagram-heading">
+        <h2 id="diagram-heading">2. Ubicacion dentro de la torre ATX</h2>
+        <p class="hint">Selecciona una pieza en el formulario o en el listado para resaltar su zona en el chasis.</p>
+        <div id="pc-diagram" class="diagram-container"></div>
+        <div id="component-selector" class="component-tabs"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="card-heading">
+        <h2 id="card-heading">3. Ficha de la pieza seleccionada</h2>
+        <div id="component-card"></div>
+      </section>
+    </main>
+
+    <script type="module" src="src/ui/advisor-panel.js"></script>
+  </body>
+</html>

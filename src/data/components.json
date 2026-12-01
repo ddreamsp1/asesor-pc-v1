@@ -1,0 +1,229 @@
+{
+  "components": [
+    {
+      "id": "cpu-office-igpu",
+      "category": "cpu",
+      "name": "CPU Gama Media con Grafica Integrada",
+      "location_in_case": "Socket central superior de la placa base, bajo el disipador.",
+      "what_it_does": "Ejecuta el sistema operativo, navegador, hojas de calculo y tareas diarias. Incluye grafica integrada para dar imagen sin tarjeta dedicada.",
+      "tradeoffs": {
+        "power": "Alta en ofimatica; limitada en modelos pesados de IA local.",
+        "size": "Sin impacto en el tamano de la caja.",
+        "price_tier": "bajo",
+        "heat": "Moderado y facil de refrigerar en silencio.",
+        "noise": "Bajo con disipador por aire sencillo."
+      },
+      "upgrade_note": "Cambiar de CPU mas adelante suele requerir desmontar refrigeracion y a veces cambiar placa o asumir reventa con perdida.",
+      "specs": {
+        "has_igpu": true,
+        "tdp_watts": 65,
+        "price_eur": 210
+      }
+    },
+    {
+      "id": "cpu-power-igpu",
+      "category": "cpu",
+      "name": "CPU Alta Potencia con Grafica Integrada",
+      "location_in_case": "Socket central superior de la placa base, bajo el disipador.",
+      "what_it_does": "Aporta mas nucleos y margen de longevidad para multitarea pesada, cargas de trabajo sostenidas y apoyo sin GPU dedicada.",
+      "tradeoffs": {
+        "power": "Muy alta en multitarea y cargas exigentes.",
+        "size": "Sin impacto directo en tamano, pero exige mejor disipador.",
+        "price_tier": "alto",
+        "heat": "Alto bajo carga sostenida; conviene limitar vatios en BIOS.",
+        "noise": "Silencioso en oficina; sube bajo carga maxima si no hay buen disipador."
+      },
+      "upgrade_note": "Evita tener que cambiar procesador a medio plazo si buscas 10-15 anos de vida util, a cambio de mayor coste inicial.",
+      "specs": {
+        "has_igpu": true,
+        "tdp_watts": 125,
+        "price_eur": 370
+      }
+    },
+    {
+      "id": "mobo-atx-std",
+      "category": "motherboard",
+      "name": "Placa Base ATX (4 RAM, M.2 y SATA)",
+      "location_in_case": "Atornillada en vertical al panel trasero interior de la caja.",
+      "what_it_does": "Conecta y comunica CPU, memoria RAM, almacenamiento y perifericos. Da 4 ranuras de RAM, ranura M.2 moderna y puertos SATA.",
+      "tradeoffs": {
+        "power": "Determina estabilidad electrica y puertos disponibles.",
+        "size": "Formato ATX estandar (requiere caja ATX, no mini).",
+        "price_tier": "medio",
+        "heat": "Disipadores de alimentacion (VRM) adecuados para uso estandar.",
+        "noise": "Sin ventiladores propios."
+      },
+      "upgrade_note": "Las 4 ranuras de RAM y puertos SATA permiten ampliar memoria o discos sin cambiar de placa.",
+      "specs": {
+        "ram_slots": 4,
+        "m2_slots": 2,
+        "sata_ports": 4,
+        "has_hdmi_dp": true,
+        "has_dvi": false,
+        "price_eur": 165
+      }
+    },
+    {
+      "id": "ram-16gb-1stick",
+      "category": "ram",
+      "name": "16 GB RAM (1 modulo de 16 GB)",
+      "location_in_case": "Ranuras de memoria a la derecha del zocalo de la CPU.",
+      "what_it_does": "Guarda los datos activos de programas, documentos y pestanas abiertas para acceso inmediato.",
+      "tradeoffs": {
+        "power": "Suficiente para ofimatica estandar; ajustada en IA local o multitarea pesada.",
+        "size": "Ocupa 1 ranura y deja 3 libres.",
+        "price_tier": "bajo",
+        "heat": "Minimo.",
+        "noise": "Cero ruido."
+      },
+      "upgrade_note": "Dejar ranuras libres facilita anadir mas memoria despues sin tirar el modulo actual.",
+      "specs": {
+        "capacity_gb": 16,
+        "modules": 1,
+        "price_eur": 55
+      }
+    },
+    {
+      "id": "ram-32gb-2sticks",
+      "category": "ram",
+      "name": "32 GB RAM (2 modulos de 16 GB)",
+      "location_in_case": "Ranuras de memoria a la derecha del zocalo de la CPU.",
+      "what_it_does": "Ofrece holgura amplia para archivos grandes, muchas aplicaciones abiertas y flujos locales exigentes.",
+      "tradeoffs": {
+        "power": "Holgada para oficina y buena base para entornos locales.",
+        "size": "Ocupa 2 ranuras y deja 2 libres.",
+        "price_tier": "medio",
+        "heat": "Bajo.",
+        "noise": "Cero ruido."
+      },
+      "upgrade_note": "Aun quedan 2 ranuras libres para llegar a 64 GB en el futuro.",
+      "specs": {
+        "capacity_gb": 32,
+        "modules": 2,
+        "price_eur": 105
+      }
+    },
+    {
+      "id": "storage-1tb-nvme",
+      "category": "storage",
+      "name": "SSD NVMe 1 TB + Soporte SATA",
+      "location_in_case": "Ranura M.2 en la placa base (y bahias internas para unidades SATA).",
+      "what_it_does": "Almacena sistema y programas con alta velocidad, manteniendo compatibilidad con discos SATA existentes.",
+      "tradeoffs": {
+        "power": "Arranque y carga muy rapidos; 1 TB cubre uso general inicial.",
+        "size": "El NVMe va directo en placa sin cables; discos SATA van en bahias.",
+        "price_tier": "bajo",
+        "heat": "Bajo en uso ofimatico.",
+        "noise": "NVMe y SSD SATA son silenciosos; HDD mecanicos pueden sonar."
+      },
+      "upgrade_note": "Puedes anadir mas capacidad por M.2 o SATA segun crezcan tus archivos.",
+      "specs": {
+        "capacity_gb": 1000,
+        "bays_35": 2,
+        "price_eur": 75
+      }
+    },
+    {
+      "id": "cooler-air-quiet",
+      "category": "cooler",
+      "name": "Disipador por Aire Silencioso (Torre)",
+      "location_in_case": "Montado encima de la CPU en el centro superior de la caja.",
+      "what_it_does": "Extrae el calor de la CPU mediante aletas metalicas y ventilador regulado.",
+      "tradeoffs": {
+        "power": "Evita perdida de rendimiento por temperatura.",
+        "size": "Requiere altura suficiente en el chasis (unos 155-158 mm).",
+        "price_tier": "bajo",
+        "heat": "Disipa bien en uso diario y cargas moderadas.",
+        "noise": "Muy silencioso bien ajustado."
+      },
+      "upgrade_note": "Mas fiable y sencillo de mantener a largo plazo que una refrigeracion liquida.",
+      "specs": {
+        "height_mm": 156,
+        "max_tdp_supported": 150,
+        "price_eur": 40
+      }
+    },
+    {
+      "id": "cooler-air-heavy",
+      "category": "cooler",
+      "name": "Disipador por Aire Doble Torre (Alta Carga)",
+      "location_in_case": "Montado encima de la CPU ocupando espacio central-superior.",
+      "what_it_does": "Mantiene bajas temperaturas y menor ruido cuando la CPU trabaja fuerte durante largos periodos.",
+      "tradeoffs": {
+        "power": "Permite sostener rendimiento alto sin sobrecalentamiento.",
+        "size": "Voluminoso y mas pesado; exige caja con buen ancho.",
+        "price_tier": "medio",
+        "heat": "Muy eficaz para CPUs potentes o cargas intensas.",
+        "noise": "Bajo ruido incluso bajo mayor exigencia."
+      },
+      "upgrade_note": "Sirve como base duradera si subes de CPU o cargas de trabajo.",
+      "specs": {
+        "height_mm": 158,
+        "max_tdp_supported": 220,
+        "price_eur": 60
+      }
+    },
+    {
+      "id": "psu-650w-gold",
+      "category": "psu",
+      "name": "Fuente de Alimentacion 650W (80+ Gold)",
+      "location_in_case": "Compartimento inferior o superior de la torre, con conectores hacia las piezas.",
+      "what_it_does": "Transforma la corriente de la pared en voltajes estables y seguros para todo el PC.",
+      "tradeoffs": {
+        "power": "Suficiente para oficina, ampliaciones moderadas y GPUs de gama media.",
+        "size": "Formato ATX estandar.",
+        "price_tier": "medio",
+        "heat": "Buena eficiencia energetica; menos calor desperdiciado.",
+        "noise": "Baja sonoridad en cargas moderadas."
+      },
+      "upgrade_note": "Si mas adelante anades una GPU de IA muy exigente, revisa si sus vatios se quedan cortos.",
+      "specs": {
+        "watts": 650,
+        "price_eur": 95
+      }
+    },
+    {
+      "id": "case-atx-light",
+      "category": "case",
+      "name": "Caja ATX Ligera Cerrada (Sin Cristal)",
+      "location_in_case": "Estructura exterior completa que aloja y protege todos los componentes.",
+      "what_it_does": "Sostiene la placa, discos y fuente, canalizando el flujo de aire sin paneles de cristal.",
+      "tradeoffs": {
+        "power": "Afecta al flujo de aire y al espacio para tarjetas largas.",
+        "size": "ATX estandar y peso contenido (unos 5,5 kg).",
+        "price_tier": "medio",
+        "heat": "Buen flujo basico; en cargas altas muy intensas conviene revisar ventilacion.",
+        "noise": "Panel cerrado ayuda a contener ruido."
+      },
+      "upgrade_note": "Comprueba siempre holgura para disipador alto o GPU larga antes de ampliar.",
+      "specs": {
+        "weight_kg": 5.5,
+        "max_cooler_mm": 162,
+        "max_gpu_mm": 310,
+        "has_525_bay": false,
+        "price_eur": 75
+      }
+    },
+    {
+      "id": "gpu-local-ai",
+      "category": "gpu",
+      "name": "Tarjeta Grafica Dedicada (IA Local / Juegos)",
+      "location_in_case": "Ranura PCIe horizontal larga de la placa base, hacia el frontal de la caja.",
+      "what_it_does": "Acelera graficos 3D, videojuegos y ejecucion local de modelos de IA mediante su memoria VRAM.",
+      "tradeoffs": {
+        "power": "Clave para jugar fluido o correr modelos de IA en local.",
+        "size": "Ocupa espacio largo y ancho; anade peso y consumo.",
+        "price_tier": "alto",
+        "heat": "Genera calor notable dentro del chasis.",
+        "noise": "Sus ventiladores se notan al trabajar a fondo."
+      },
+      "upgrade_note": "Es una de las piezas mas faciles de anadir o cambiar mas adelante si la caja y la fuente dan margen.",
+      "specs": {
+        "vram_gb": 16,
+        "length_mm": 285,
+        "extra_watts": 200,
+        "price_eur": 520
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "asesor-pc-v1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo estatica y privada de asesor y visualizador 2D de ordenadores de escritorio modulares.",
+  "scripts": {
+    "eval": "node evals/runner.js"
+  }
+}

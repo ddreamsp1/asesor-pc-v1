@@ -1,0 +1,40 @@
+[
+  {
+    "id": "missing-data-fallback",
+    "description": "Sin datos concretos: arma base minima y advierte de limites sin GPU.",
+    "input": {},
+    "expectAlertCodes": ["NO_DEDICATED_GPU_FOR_HEAVY_TASK"],
+    "expectAssumptionsCountMin": 1
+  },
+  {
+    "id": "tight-budget-warning",
+    "description": "Presupuesto ajustado frente a configuracion de IA local con GPU.",
+    "input": {
+      "goal": "local_ai",
+      "want_gpu_now": true,
+      "budget_eur": 800
+    },
+    "expectAlertCodes": ["OVER_BUDGET"]
+  },
+  {
+    "id": "local-ai-vs-light-quiet",
+    "description": "Conflicto entre pedir IA local con GPU y exigir ligereza y silencio.",
+    "input": {
+      "goal": "local_ai",
+      "want_gpu_now": true,
+      "prefer_light_quiet": true
+    },
+    "expectAlertCodes": ["HIGH_POWER_HEAT_NOISE_VS_LIGHT_QUIET"]
+  },
+  {
+    "id": "legacy-hardware-bridge",
+    "description": "Conserva discos SATA, monitor DVI y lector optico.",
+    "input": {
+      "goal": "office",
+      "legacy_sata_drives": 3,
+      "monitor_dvi_only": true,
+      "needs_optical_drive": true
+    },
+    "expectAlertCodes": ["LEGACY_SATA_LIMIT", "DVI_ADAPTER_NEEDED", "OPTICAL_USB_ALTERNATIVE"]
+  }
+]
