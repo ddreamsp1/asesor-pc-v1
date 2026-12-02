@@ -1,0 +1,175 @@
+{
+  "base_url": "https://lifeinformatica.com/wp-json/wc/store/products",
+  "component_options": {
+    "cpu-office-igpu": [433258, 433259],
+    "cpu-power-igpu": [433259, 433258],
+    "mobo-atx-std": [447990, 490184, 490182, 492358],
+    "ram-16gb-1stick": [878879, 878877],
+    "ram-32gb-2sticks": [878446, 832577],
+    "storage-1tb-nvme": [841364, 505879],
+    "cooler-air-quiet": [862792, 862793, 862418],
+    "cooler-air-heavy": [856880, 856881],
+    "psu-650w-gold": [879131, 879062],
+    "case-atx-light": [879122, 879123, 879127],
+    "gpu-local-ai": [508081, 507976]
+  },
+  "future_options": {
+    "gpu-local-ai": [881430]
+  },
+  "brands": {
+    "215889": "AMD",
+    "433258": "AMD",
+    "433259": "AMD",
+    "447990": "Gigabyte",
+    "490184": "ASRock",
+    "490182": "ASUS",
+    "492358": "Gigabyte",
+    "878879": "Lexar",
+    "878877": "Lexar",
+    "878446": "Corsair",
+    "832577": "Kingston",
+    "841364": "Team Group",
+    "505879": "Crucial",
+    "862792": "DeepCool",
+    "862793": "DeepCool",
+    "862418": "Cooler Master",
+    "856880": "be quiet!",
+    "856881": "be quiet!",
+    "879131": "SAMA",
+    "879062": "SAMA",
+    "879122": "SAMA",
+    "879123": "SAMA",
+    "879127": "SAMA",
+    "508081": "ASUS",
+    "507976": "Zotac",
+    "881430": "Palit"
+  },
+  "product_facts": {
+    "433258": {
+      "cores": 6,
+      "threads": 12,
+      "boost_clock_ghz": 5,
+      "tdp_watts": 65,
+      "has_igpu": true,
+      "integrated_gpu_model": "Radeon 740M",
+      "integrated_graphics_compute_units": 4,
+      "socket": "AM5",
+      "memory_type": "DDR5"
+    },
+    "433259": {
+      "cores": 6,
+      "threads": 12,
+      "boost_clock_ghz": 5,
+      "tdp_watts": 65,
+      "has_igpu": true,
+      "integrated_gpu_model": "Radeon 760M",
+      "integrated_graphics_compute_units": 8,
+      "socket": "AM5",
+      "memory_type": "DDR5"
+    },
+    "447990": {
+      "form_factor": "ATX",
+      "socket": "AM5",
+      "memory_type": "DDR5",
+      "ram_slots": 4,
+      "m2_slots": 3,
+      "sata_ports": 4
+    },
+    "490184": {
+      "form_factor": "Micro-ATX",
+      "socket": "AM5",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "m2_slots": 2,
+      "sata_ports": 4
+    },
+    "490182": {
+      "form_factor": "Micro-ATX",
+      "socket": "AM5",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "m2_slots": 2,
+      "sata_ports": 4
+    },
+    "492358": {
+      "form_factor": "Micro-ATX",
+      "socket": "AM5",
+      "memory_type": "DDR5",
+      "ram_slots": 2,
+      "m2_slots": 1,
+      "sata_ports": 4
+    },
+    "878879": {
+      "capacity_gb": 16,
+      "modules": 1,
+      "memory_type": "DDR5",
+      "speed_mts": 5600,
+      "latency_cl": 46
+    },
+    "878877": {
+      "capacity_gb": 16,
+      "modules": 1,
+      "memory_type": "DDR5",
+      "speed_mts": 5600,
+      "latency_cl": 46
+    },
+    "878446": {
+      "capacity_gb": 32,
+      "modules": 2,
+      "memory_type": "DDR5",
+      "speed_mts": 6000,
+      "latency_cl": 38
+    },
+    "832577": {
+      "capacity_gb": 32,
+      "modules": 1,
+      "memory_type": "DDR5",
+      "speed_mts": 6000,
+      "latency_cl": 30
+    },
+    "841364": {
+      "capacity_gb": 1000,
+      "interface": "M.2 NVMe PCIe 4.0"
+    },
+    "505879": {
+      "capacity_gb": 1000,
+      "interface": "M.2 NVMe PCIe 4.0"
+    },
+    "879131": {
+      "watts": 850,
+      "efficiency_rating": "80 PLUS Gold",
+      "length_mm": null
+    },
+    "879062": {
+      "watts": 850,
+      "efficiency_rating": "80 PLUS Bronze",
+      "length_mm": null
+    },
+    "879122": {
+      "form_factor": "ATX",
+      "weight_kg": 6
+    },
+    "879123": {
+      "form_factor": "ATX",
+      "weight_kg": 7
+    },
+    "879127": {
+      "form_factor": "ATX",
+      "weight_kg": 8
+    },
+    "508081": {
+      "vram_gb": 16,
+      "board_power_watts": 180,
+      "gpu_model": "GeForce RTX 5060 Ti"
+    },
+    "507976": {
+      "vram_gb": 16,
+      "board_power_watts": 180,
+      "gpu_model": "GeForce RTX 5060 Ti"
+    },
+    "881430": {
+      "vram_gb": 16,
+      "gpu_model": "GeForce RTX 5070 Ti"
+    }
+  }
+}

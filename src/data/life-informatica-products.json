@@ -1,0 +1,528 @@
+{
+    "retailer":  "Life Informàtica",
+    "source_url":  "https://lifeinformatica.com/",
+    "last_checked_at":  "2026-12-02T18:29:37.3624499+00:00",
+    "component_options":  {
+                              "cpu-office-igpu":  [
+                                                      433258,
+                                                      433259
+                                                  ],
+                              "cpu-power-igpu":  [
+                                                     433259,
+                                                     433258
+                                                 ],
+                              "mobo-atx-std":  [
+                                                   447990,
+                                                   490184,
+                                                   490182,
+                                                   492358
+                                               ],
+                              "ram-16gb-1stick":  [
+                                                      878879,
+                                                      878877
+                                                  ],
+                              "ram-32gb-2sticks":  [
+                                                       878446,
+                                                       832577
+                                                   ],
+                              "storage-1tb-nvme":  [
+                                                       841364,
+                                                       505879
+                                                   ],
+                              "cooler-air-quiet":  [
+                                                       862792,
+                                                       862793,
+                                                       862418
+                                                   ],
+                              "cooler-air-heavy":  [
+                                                       856880,
+                                                       856881
+                                                   ],
+                              "psu-650w-gold":  [
+                                                    879131,
+                                                    879062
+                                                ],
+                              "case-atx-light":  [
+                                                     879122,
+                                                     879123,
+                                                     879127
+                                                 ],
+                              "gpu-local-ai":  [
+                                                   508081,
+                                                   507976
+                                               ]
+                          },
+    "future_options":  {
+                           "gpu-local-ai":  [
+                                                881430
+                                            ]
+                       },
+    "products":  {
+                     "881430":  {
+                                    "id":  881430,
+                                    "name":  "Palit GeForce RTX5070 TI GamingPro-S 16GB GD7 | Gráfica",
+                                    "sku":  "TGPAL086",
+                                    "brand":  "Palit",
+                                    "url":  "https://lifeinformatica.com/tienda/palit-geforce-rtx5070-ti-gamingpro-s-16gb-gd7-grafica/",
+                                    "price_eur":  1672.12,
+                                    "in_stock":  false,
+                                    "weight_kg":  1.88,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "vram_gb":  16,
+                                                  "gpu_model":  "GeForce RTX 5070 Ti"
+                                              }
+                                },
+                     "879131":  {
+                                    "id":  879131,
+                                    "name":  "Sama G850 850W 80+Gold  | Fuente de alimentación Full modular ATX 3.1 PCIe 5.1",
+                                    "sku":  "FASAA001",
+                                    "brand":  "SAMA",
+                                    "url":  "https://lifeinformatica.com/tienda/sama-g850-850w-80-gold-fuente-de-alimentacion-full-modular-atx-3-1-pcie-5-1/",
+                                    "price_eur":  74.73,
+                                    "in_stock":  true,
+                                    "weight_kg":  5,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "watts":  850,
+                                                  "efficiency_rating":  "80 PLUS Gold",
+                                                  "length_mm":  null
+                                              }
+                                },
+                     "879127":  {
+                                    "id":  879127,
+                                    "name":  "Sama V52 ARGB | Caja Negra ATX Cristal Templado",
+                                    "sku":  "CESAA006",
+                                    "brand":  "SAMA",
+                                    "url":  "https://lifeinformatica.com/tienda/sama-v52-argb-caja-negra-atx-cristal-templado/",
+                                    "price_eur":  65.62,
+                                    "in_stock":  true,
+                                    "weight_kg":  8,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "ATX",
+                                                  "weight_kg":  8
+                                              }
+                                },
+                     "879123":  {
+                                    "id":  879123,
+                                    "name":  "Sama V40 ARGB | Caja ATX Blanca Cristal Templado",
+                                    "sku":  "CESAA002",
+                                    "brand":  "SAMA",
+                                    "url":  "https://lifeinformatica.com/tienda/sama-v40-argb-caja-atx-blanca-cristal-templado/",
+                                    "price_eur":  52.36,
+                                    "in_stock":  true,
+                                    "weight_kg":  7,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "ATX",
+                                                  "weight_kg":  7
+                                              }
+                                },
+                     "879122":  {
+                                    "id":  879122,
+                                    "name":  "Sama V40 ARGB | Caja Negra ATX Cristal Templado",
+                                    "sku":  "CESAA001",
+                                    "brand":  "SAMA",
+                                    "url":  "https://lifeinformatica.com/tienda/sama-v40-argb-caja-negra-atx-cristal-templado/",
+                                    "price_eur":  49.22,
+                                    "in_stock":  true,
+                                    "weight_kg":  6,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "ATX",
+                                                  "weight_kg":  6
+                                              }
+                                },
+                     "878879":  {
+                                    "id":  878879,
+                                    "name":  "Lexar16GB | Memoria RAM DDR5 5600MHZ CL46 BULK",
+                                    "sku":  "MELEX030",
+                                    "brand":  "Lexar",
+                                    "url":  "https://lifeinformatica.com/tienda/lexar16gb-memoria-ram-ddr5-5600mhz-cl46-bulk/",
+                                    "price_eur":  269.99,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.15,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "capacity_gb":  16,
+                                                  "modules":  1,
+                                                  "memory_type":  "DDR5",
+                                                  "speed_mts":  5600,
+                                                  "latency_cl":  46
+                                              }
+                                },
+                     "879062":  {
+                                    "id":  879062,
+                                    "name":  "Sama B850 850W 80+Bronze  | Fuente de alimentación ATX 3.1 PCIe 5.1",
+                                    "sku":  "FASAA000",
+                                    "brand":  "SAMA",
+                                    "url":  "https://lifeinformatica.com/tienda/sama-b850-850w-80-bronze-fuente-de-alimentacion-atx-3-1-pcie-5-1/",
+                                    "price_eur":  49.99,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.95,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "watts":  850,
+                                                  "efficiency_rating":  "80 PLUS Bronze",
+                                                  "length_mm":  null
+                                              }
+                                },
+                     "878446":  {
+                                    "id":  878446,
+                                    "name":  "Corsair Vengeance 32GB (2x16GB) 6000MHz | Memoria RAM DDR5 CL38",
+                                    "sku":  "MECOR164",
+                                    "brand":  "Corsair",
+                                    "url":  "https://lifeinformatica.com/tienda/corsair-vengeance-32gb-2x16gb-6000mhz-memoria-ram-ddr5-cl38-2/",
+                                    "price_eur":  642.76,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "capacity_gb":  32,
+                                                  "modules":  2,
+                                                  "memory_type":  "DDR5",
+                                                  "speed_mts":  6000,
+                                                  "latency_cl":  38
+                                              }
+                                },
+                     "878877":  {
+                                    "id":  878877,
+                                    "name":  "Lexar16GB | Memoria RAM DDR5 5600MHZ CL46",
+                                    "sku":  "MELEX026",
+                                    "brand":  "Lexar",
+                                    "url":  "https://lifeinformatica.com/tienda/lexar16gb-memoria-ram-ddr5-5600mhz-cl46/",
+                                    "price_eur":  278.89,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.2,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "capacity_gb":  16,
+                                                  "modules":  1,
+                                                  "memory_type":  "DDR5",
+                                                  "speed_mts":  5600,
+                                                  "latency_cl":  46
+                                              }
+                                },
+                     "862793":  {
+                                    "id":  862793,
+                                    "name":  "Deepcool AK400 G2 | Disipador CPU Blanco",
+                                    "sku":  "VPDEE105",
+                                    "brand":  "DeepCool",
+                                    "url":  "https://lifeinformatica.com/tienda/deepcool-ak400-g2-disipador-cpu-blanco/",
+                                    "price_eur":  38.65,
+                                    "in_stock":  true,
+                                    "weight_kg":  1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+
+                                              }
+                                },
+                     "862792":  {
+                                    "id":  862792,
+                                    "name":  "Deepcool AK400 G2 | Disipador CPU",
+                                    "sku":  "VPDEE104",
+                                    "brand":  "DeepCool",
+                                    "url":  "https://lifeinformatica.com/tienda/deepcool-ak400-g2-disipador-cpu/",
+                                    "price_eur":  34.58,
+                                    "in_stock":  true,
+                                    "weight_kg":  1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+
+                                              }
+                                },
+                     "862418":  {
+                                    "id":  862418,
+                                    "name":  "Cooler Master Hyper 212 3DHP ARGB | Disipador CPU",
+                                    "sku":  "VPCOL104",
+                                    "brand":  "Cooler Master",
+                                    "url":  "https://lifeinformatica.com/tienda/cooler-master-hyper-212-3dhp-argb-disipador-cpu/",
+                                    "price_eur":  23.99,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+
+                                              }
+                                },
+                     "856881":  {
+                                    "id":  856881,
+                                    "name":  "Be Quiet! Pure Rock Pro 3 LX ARGB | Disipador CPU",
+                                    "sku":  "VPBEQ023",
+                                    "brand":  "be quiet!",
+                                    "url":  "https://lifeinformatica.com/tienda/be-quiet-pure-rock-pro-3-lx-argb-disipador-cpu/",
+                                    "price_eur":  49.25,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.4,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+
+                                              }
+                                },
+                     "856880":  {
+                                    "id":  856880,
+                                    "name":  "Be Quiet! Pure Rock Pro 3 | Disipador CPU",
+                                    "sku":  "VPBEQ022",
+                                    "brand":  "be quiet!",
+                                    "url":  "https://lifeinformatica.com/tienda/be-quiet-pure-rock-pro-3-disipador-cpu/",
+                                    "price_eur":  45.82,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.3,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+
+                                              }
+                                },
+                     "841364":  {
+                                    "id":  841364,
+                                    "name":  "Team Group NV5000 1TB | SSD M.2 PCIe Gen4 NVMe",
+                                    "sku":  "SDTMG025",
+                                    "brand":  "Team Group",
+                                    "url":  "https://lifeinformatica.com/tienda/team-group-nv5000-1tb-ssd-m-2-pcie-gen4-nvme/",
+                                    "price_eur":  159.99,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.05,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "capacity_gb":  1000,
+                                                  "interface":  "M.2 NVMe PCIe 4.0"
+                                              }
+                                },
+                     "832577":  {
+                                    "id":  832577,
+                                    "name":  "Kingston Fury Beast 32GB | Memoria RAM DDR5 6000MHz CL30",
+                                    "sku":  "MEKIN391",
+                                    "brand":  "Kingston",
+                                    "url":  "https://lifeinformatica.com/tienda/kingston-fury-beast-32gb-memoria-ram-ddr5-6000mhz-cl30/",
+                                    "price_eur":  807.77,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.05,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "capacity_gb":  32,
+                                                  "modules":  1,
+                                                  "memory_type":  "DDR5",
+                                                  "speed_mts":  6000,
+                                                  "latency_cl":  30
+                                              }
+                                },
+                     "508081":  {
+                                    "id":  508081,
+                                    "name":  "Asus GeForce RTX 5060 Ti Dual OC 16GB GDDR7 DLSS4 | Tarjeta Gráfica Nvidia",
+                                    "sku":  "TGASU560",
+                                    "brand":  "ASUS",
+                                    "url":  "https://lifeinformatica.com/tienda/asus-geforce-rtx-5060-ti-dual-oc-16gb-gddr7-dlss4-tarjeta-grafica-nvidia/",
+                                    "price_eur":  899,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.15,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "vram_gb":  16,
+                                                  "board_power_watts":  180,
+                                                  "gpu_model":  "GeForce RTX 5060 Ti"
+                                              }
+                                },
+                     "507976":  {
+                                    "id":  507976,
+                                    "name":  "Zotac GeForce RTX 5060 Ti AMP 16GB GDDR7 DLSS4 | Tarjeta Gráfica Nvidia",
+                                    "sku":  "TGZOT164",
+                                    "brand":  "Zotac",
+                                    "url":  "https://lifeinformatica.com/tienda/zotac-geforce-rtx-5060-ti-amp-16gb-gddr7-dlss4-tarjeta-grafica-nvidia/",
+                                    "price_eur":  971.97,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "vram_gb":  16,
+                                                  "board_power_watts":  180,
+                                                  "gpu_model":  "GeForce RTX 5060 Ti"
+                                              }
+                                },
+                     "505879":  {
+                                    "id":  505879,
+                                    "name":  "Crucial E100 1TB | SSD M.2 PCIe 4.0 NVMe",
+                                    "sku":  "SDCRU074",
+                                    "brand":  "Crucial",
+                                    "url":  "https://lifeinformatica.com/tienda/crucial-e100-1tb-ssd-m-2-pcie-4-0-nvme/",
+                                    "price_eur":  162.61,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.05,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "capacity_gb":  1000,
+                                                  "interface":  "M.2 NVMe PCIe 4.0"
+                                              }
+                                },
+                     "490184":  {
+                                    "id":  490184,
+                                    "name":  "Asrock B650M-HDV/M.2 | DDR5 | MicroATX | Placa Base AM5",
+                                    "sku":  "PBASR187",
+                                    "brand":  "ASRock",
+                                    "url":  "https://lifeinformatica.com/tienda/asrock-b650m-hdv-m-2-ddr5-microatx-placa-base-am5/",
+                                    "price_eur":  108.34,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.2,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "Micro-ATX",
+                                                  "socket":  "AM5",
+                                                  "memory_type":  "DDR5",
+                                                  "ram_slots":  2,
+                                                  "m2_slots":  2,
+                                                  "sata_ports":  4
+                                              }
+                                },
+                     "490182":  {
+                                    "id":  490182,
+                                    "name":  "Asus Prime B650M-K | DDR5 | MicroATX | Placa Base AM5",
+                                    "sku":  "PBASU485",
+                                    "brand":  "ASUS",
+                                    "url":  "https://lifeinformatica.com/tienda/asus-prime-b650m-k-ddr5-microatx-placa-base-am5/",
+                                    "price_eur":  94.99,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "Micro-ATX",
+                                                  "socket":  "AM5",
+                                                  "memory_type":  "DDR5",
+                                                  "ram_slots":  2,
+                                                  "m2_slots":  2,
+                                                  "sata_ports":  4
+                                              }
+                                },
+                     "492358":  {
+                                    "id":  492358,
+                                    "name":  "Gigabyte A620M-H | DDR5 | MicroATX | Placa Base AM5",
+                                    "sku":  "PBGIG393",
+                                    "brand":  "Gigabyte",
+                                    "url":  "https://lifeinformatica.com/tienda/gigabyte-a620m-h-ddr5-microatx-placa-base-am5/",
+                                    "price_eur":  77.53,
+                                    "in_stock":  true,
+                                    "weight_kg":  1,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "Micro-ATX",
+                                                  "socket":  "AM5",
+                                                  "memory_type":  "DDR5",
+                                                  "ram_slots":  2,
+                                                  "m2_slots":  1,
+                                                  "sata_ports":  4
+                                              }
+                                },
+                     "447990":  {
+                                    "id":  447990,
+                                    "name":  "Gigabyte B650 Eagle AX | WiFi AX | DDR5 | ATX | Placa Base AM5",
+                                    "sku":  "PBGIG491",
+                                    "brand":  "Gigabyte",
+                                    "url":  "https://lifeinformatica.com/tienda/gigabyte-b650-eagle-ax-wifi-ax-ddr5-atx-placa-base-am5/",
+                                    "price_eur":  134.99,
+                                    "in_stock":  true,
+                                    "weight_kg":  1.85,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "form_factor":  "ATX",
+                                                  "socket":  "AM5",
+                                                  "memory_type":  "DDR5",
+                                                  "ram_slots":  4,
+                                                  "m2_slots":  3,
+                                                  "sata_ports":  4
+                                              }
+                                },
+                     "433259":  {
+                                    "id":  433259,
+                                    "name":  "AMD Ryzen 5 8600G 5.00GHz  | Procesador 6 núcleos AM5",
+                                    "sku":  "CPAMD131",
+                                    "brand":  "AMD",
+                                    "url":  "https://lifeinformatica.com/tienda/amd-ryzen-5-8600g-5-00ghz-procesador-6-nucleos-am5/",
+                                    "price_eur":  177.59,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.45,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "cores":  6,
+                                                  "threads":  12,
+                                                  "boost_clock_ghz":  5,
+                                                  "tdp_watts":  65,
+                                                  "has_igpu":  true,
+                                                  "integrated_gpu_model":  "Radeon 760M",
+                                                  "integrated_graphics_compute_units":  8,
+                                                  "socket":  "AM5",
+                                                  "memory_type":  "DDR5"
+                                              }
+                                },
+                     "433258":  {
+                                    "id":  433258,
+                                    "name":  "AMD Ryzen 5 8500G 5.00GHZ  | Procesador 6 núcleos AM5",
+                                    "sku":  "CPAMD132",
+                                    "brand":  "AMD",
+                                    "url":  "https://lifeinformatica.com/tienda/amd-ryzen-5-8500g-5-00ghz-procesador-6-nucleos-am5/",
+                                    "price_eur":  161.31,
+                                    "in_stock":  true,
+                                    "weight_kg":  0.45,
+                                    "dimensions_cm":  {
+
+                                                      },
+                                    "specs":  {
+                                                  "cores":  6,
+                                                  "threads":  12,
+                                                  "boost_clock_ghz":  5,
+                                                  "tdp_watts":  65,
+                                                  "has_igpu":  true,
+                                                  "integrated_gpu_model":  "Radeon 740M",
+                                                  "integrated_graphics_compute_units":  4,
+                                                  "socket":  "AM5",
+                                                  "memory_type":  "DDR5"
+                                              }
+                                }
+                 }
+}

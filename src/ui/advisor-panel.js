@@ -1,4 +1,5 @@
 import catalog from "../data/components.json" with { type: "json" };
+import lifeProducts from "../data/life-informatica-products.json" with { type: "json" };
 import presetsData from "../data/presets.json" with { type: "json" };
 import { buildConfiguration } from "../logic/advisor.js";
 import { createStore } from "../logic/state.js";
@@ -15,6 +16,26 @@ const store = createStore({
 });
 
 const stageViewEl = document.getElementById("stage-view");
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+    return entities[character];
+  });
+}
+
+function formatEur(value) {
+  return `${Number(value).toLocaleString("es-ES", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })} €`;
+}
 
 function renderPhaseNav(activePhase) {
   document.querySelectorAll(".phase-pill").forEach((btn) => {
@@ -113,6 +134,30 @@ function renderPhase1(input) {
 
 function renderPhase2(input) {
   const modeEssential = !input.want_gpu_now;
+  const gpuProductIds = lifeProducts.component_options?.["gpu-local-ai"] || [];
+  const gpuProducts = gpuProductIds
+    .map((id) => lifeProducts.products?.[String(id)])
+    .filter(Boolean);
+  const availableGpu = gpuProducts.find((product) => product.in_stock) || gpuProducts[0];
+  const gpuPriceLabel =
+    availableGpu?.in_stock === false
+      ? "Sin stock"
+      : typeof availableGpu?.price_eur === "number"
+        ? `+${formatEur(availableGpu.price_eur)}`
+        : "Precio no publicado";
+  const gpuStockLabel =
+    availableGpu?.in_stock === false
+      ? "Alternativas sin stock"
+      : availableGpu?.in_stock === true
+        ? "Precio consultado en Life Informàtica"
+        : "Disponibilidad no consultada";
+  const gpuModel = availableGpu?.name || "tarjeta gráfica dedicada";
+  const gpuVram = availableGpu?.specs?.vram_gb;
+  const gpuBenefit = typeof gpuVram === "number" ? `${gpuVram} GB de VRAM` : "memoria gráfica dedicada";
+  const gpuDescription =
+    availableGpu?.in_stock === false
+      ? `La última opción consultada es ${gpuModel} con ${gpuBenefit}, pero ahora no hay stock de las alternativas revisadas.`
+      : `Incluye ${gpuModel} con ${gpuBenefit}. Una GPU dedicada puede aumentar la capacidad gráfica para IA local o juegos, a cambio de más coste, calor y consumo.`;
 
   stageViewEl.innerHTML = `
     <section class="phase-card-screen" aria-labelledby="p2-title">
@@ -149,8 +194,8 @@ function renderPhase2(input) {
             ${getMinimalIllustration("full_gpu", "Con GPU dedicada desde el día 1")}
           </div>
           <span class="visual-choice-title">Con GPU dedicada desde el día 1</span>
-          <span class="visual-choice-desc">Mayor potencia gráfica y 16 GB de VRAM inmediatos para IA local o juegos, a cambio de más coste, calor y consumo.</span>
-          <span class="visual-choice-meta">+520 € · Máxima capacidad gráfica</span>
+          <span class="visual-choice-desc">${escapeHtml(gpuDescription)}</span>
+          <span class="visual-choice-meta">${escapeHtml(gpuPriceLabel)} · ${escapeHtml(gpuStockLabel)}</span>
         </button>
       </div>
 
@@ -179,7 +224,7 @@ function renderPhase2(input) {
 }
 
 function renderPhase3(state) {
-  const result = buildConfiguration(state.input, catalog);
+  const result = buildConfiguration(state.input, { ...catalog, lifeProducts });
   const { input, selectedCategory, showAdvanced } = state;
 
   const categories = [
@@ -197,10 +242,10 @@ function renderPhase3(state) {
 
   const alertHtml = [
     ...result.assumptions.map(
-      (a) => `<div class="alert info"><span class="alert-badge">[Supuesto]</span> ${a}</div>`
+      (a) => `<div class="alert info"><span class="alert-badge">[Supuesto]</span> ${escapeHtml(a)}</div>`
     ),
     ...result.alerts.map(
-      (al) => `<div class="alert ${al.level}"><span class="alert-badge">${badgeForLevel(al.level)}</span> ${al.message}</div>`
+      (al) => `<div class="alert ${al.level}"><span class="alert-badge">${badgeForLevel(al.level)}</span> ${escapeHtml(al.message)}</div>`
     )
   ].join("");
 
@@ -219,7 +264,11 @@ function renderPhase3(state) {
     },
     {
       icon: result.build.gpu ? "gpu" : "case",
-      text: result.build.gpu ? "GPU dedicada de 16 GB VRAM" : "Gráfica integrada · Ampliable"
+      text: result.build.gpu
+        ? typeof result.build.gpu.specs?.vram_gb === "number"
+          ? `GPU dedicada de ${result.build.gpu.specs.vram_gb} GB VRAM`
+          : "GPU dedicada · VRAM no publicada"
+        : "Gráfica integrada · Ampliable"
     }
   ];
 
@@ -229,7 +278,7 @@ function renderPhase3(state) {
         <div>
           <span class="eyebrow">Fase 3 de 3 · Configuración propuesta</span>
           <h2 class="editorial-heading" style="margin-bottom: 0;">
-            Tu equipo ATX. <span class="editorial-heading-muted">Desde ${result.totals.estimated_eur} € estimados.</span>
+            Tu equipo ATX. <span class="editorial-heading-muted">Desde ${formatEur(result.totals.estimated_eur)} estimados.</span>
           </h2>
         </div>
         <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
@@ -246,7 +295,7 @@ function renderPhase3(state) {
             (h) => `
             <div class="spec-highlight-item">
               <div class="spec-highlight-icon" aria-hidden="true">${getMinimalIllustration(h.icon, h.text)}</div>
-              <span class="spec-highlight-label">${h.text}</span>
+              <span class="spec-highlight-label">${escapeHtml(h.text)}</span>
             </div>
           `
           )
@@ -310,9 +359,12 @@ function renderPhase3(state) {
     </div>
   `;
 
-  renderPcDiagram(document.getElementById("pc-diagram"), selectedCategory, (cat) => {
-    store.setState({ selectedCategory: cat });
-  });
+  renderPcDiagram(
+    document.getElementById("pc-diagram"),
+    selectedCategory,
+    (cat) => store.setState({ selectedCategory: cat }),
+    Boolean(result.build.gpu)
+  );
 
   const selectorEl = document.getElementById("component-selector");
   selectorEl.innerHTML = categories
@@ -328,7 +380,11 @@ function renderPhase3(state) {
     });
   });
 
-  renderComponentCard(document.getElementById("component-card"), activeEntry?.item || null);
+  renderComponentCard(
+    document.getElementById("component-card"),
+    activeEntry?.item || null,
+    selectedCategory === "gpu" ? result.optionalGpu : null
+  );
 
   renderCartSummary(document.getElementById("shopping-cart"), {
     result,

@@ -1,0 +1,36 @@
+name: Actualizar precios de Life Informàtica
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Consultar precios y disponibilidad
+        run: node scripts/update-life-prices.js
+
+      - name: Publicar el catálogo actualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/data/life-informatica-products.json; then
+            echo "El catálogo no ha cambiado."
+          else
+            git add src/data/life-informatica-products.json
+            git commit -m "Update Life Informatica price snapshot" \
+              -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+            git push origin HEAD:main
+          fi
