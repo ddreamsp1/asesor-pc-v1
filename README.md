@@ -2,13 +2,13 @@
 
 # Asesor PC V1
 
-Demo estática y privada (sin servidor, sin envío de datos ni consumo de tokens) para explorar piezas de ordenador de escritorio por fases, sin sobrecargar la pantalla inicial.
+Demo estática y privada (sin servidor, sin envío de datos ni consumo de tokens) para explorar piezas de ordenador de escritorio por fases, con ilustraciones vectoriales minimalistas y jerarquía tipográfica editorial.
 
-## Cómo funciona la experiencia
+## Novedades de esta versión
 
-- **Fase 1 — Tu objetivo:** Eliges el uso principal (*Ofimática*, *IA en local* o *Juegos*) en tarjetas visuales grandes.
-- **Fase 2 — Ritmo de compra:** Decides si empiezas *Ya con lo esencial (ampliable)* o *Ir a por todas desde el día 1*.
-- **Fase 3 — Resultado y ajuste fino:** Ves el equipo recomendado, su esquema ATX, la ficha de cada pieza, el resumen de compra y un panel plegable para preferencias avanzadas (presupuesto, discos SATA, monitor DVI o lector óptico) y guardarraíles.
+- **Ilustraciones vectoriales minimalistas (`src/ui/illustrations.js`):** Cada objetivo, enfoque y componente cuenta con un icono/ilustración de línea fina (1.5 px) y esquemas limpios sin depender de fotografías externas.
+- **Jerarquía tipográfica editorial:** Títulos con contraste entre idea principal y subtítulo suave («Objetivo. Elige tu punto de partida.»), tarjetas limpias de selección y cuadrícula de especificaciones clave con iconos de línea.
+- **Ortografía cuidada y accesibilidad WCAG AA:** Textos revisados con tildes y signos de interrogación completos, contraste verificado y navegación por teclado.
 
 ## Uso rápido
 

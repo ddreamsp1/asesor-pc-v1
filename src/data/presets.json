@@ -2,8 +2,8 @@
   "presets": [
     {
       "id": "office-durable",
-      "label": "Ofimatica duradera sin GPU",
-      "description": "Enfocado en trabajo diario fluido, silencio, peso contenido y ampliabilidad sin tarjeta grafica dedicada.",
+      "label": "Ofimática duradera sin GPU",
+      "description": "Enfocado en trabajo diario fluido, silencio, peso contenido y ampliabilidad sin tarjeta gráfica dedicada.",
       "input": {
         "goal": "office",
         "want_gpu_now": false,
@@ -18,7 +18,7 @@
     {
       "id": "mvp-local-ai",
       "label": "MVP modular para IA local",
-      "description": "Base funcional hoy con margen para anadir RAM o una GPU dedicada mas adelante.",
+      "description": "Base funcional hoy con margen para añadir RAM o una GPU dedicada más adelante.",
       "input": {
         "goal": "local_ai",
         "want_gpu_now": false,
@@ -32,8 +32,8 @@
     },
     {
       "id": "station-local-ai",
-      "label": "Estacion local para IA",
-      "description": "Configuracion orientada a ejecutar modelos en local con GPU dedicada y mayor holgura de memoria y refrigeracion.",
+      "label": "Estación local para IA",
+      "description": "Configuración orientada a ejecutar modelos en local con GPU dedicada y mayor holgura de memoria y refrigeración.",
       "input": {
         "goal": "local_ai",
         "want_gpu_now": true,

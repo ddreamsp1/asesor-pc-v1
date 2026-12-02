@@ -26,7 +26,7 @@ function checkToneAndFormat(item) {
   ];
   for (const field of requiredFields) {
     if (!item[field] || String(item[field]).trim().length < 5) {
-      return `Campo vacio o muy corto en ${item.id || "pieza"}: ${field}`;
+      return `Campo vacío o muy corto en ${item.id || "pieza"}: ${field}`;
     }
   }
   const t = item.tradeoffs || {};
@@ -76,5 +76,5 @@ if (failed > 0) {
   console.error(`\nTotal fallos: ${failed}`);
   process.exit(1);
 } else {
-  console.log(`\nTodos los evals (${cases.length} casos + formato de catalogo) pasaron.`);
+  console.log(`\nTodos los evals (${cases.length} casos + formato de catálogo) pasaron.`);
 }

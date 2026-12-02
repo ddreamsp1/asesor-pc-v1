@@ -58,9 +58,9 @@ export function buildConfiguration(rawInput, catalog) {
     upgradePlan.push(`Quedan ${freeRamSlots} ranura(s) de RAM libres para ampliar memoria sin tirar lo actual.`);
   }
   if (!gpu) {
-    upgradePlan.push("Sin GPU dedicada de inicio: puedes anadirla mas adelante si necesitas mas potencia grafica o VRAM, comprobando fuente y espacio.");
+    upgradePlan.push("Sin GPU dedicada de inicio: puedes añadirla más adelante si necesitas más potencia gráfica o VRAM, comprobando fuente y espacio.");
   }
-  upgradePlan.push("Evita planificar cambios frecuentes de CPU o placa base: implican desmontaje y mayor coste de transicion.");
+  upgradePlan.push("Evita planificar cambios frecuentes de CPU o placa base: implican desmontaje y mayor coste de transición.");
 
   return {
     input,

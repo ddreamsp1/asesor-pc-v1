@@ -1,9 +1,9 @@
 {
   "name": "asesor-pc-v1",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "Demo estatica y privada de asesor de PC por fases con diseno visual limpio, design tokens y accesibilidad WCAG AA.",
+  "description": "Demo estática y privada de asesor de PC por fases con ilustraciones vectoriales minimalistas, jerarquía editorial inspirada en las capturas de referencia y accesibilidad WCAG AA.",
   "scripts": {
     "eval": "node evals/runner.js"
   }

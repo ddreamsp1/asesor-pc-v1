@@ -1,16 +1,17 @@
 :root {
-  /* Paleta limpia de producto (contrastes verificados >= 4.5:1) */
+  /* Superficies y tipografía limpia con jerarquía editorial (WCAG AA >= 4.5:1) */
   --color-bg: #f5f5f7;
   --color-surface: #ffffff;
   --color-surface-elevated: #fbfbfd;
   --color-ink: #1d1d1f;
+  --color-ink-secondary: #6e6e73;
   --color-ink-muted: #515154;
-  --color-border: #d8d8de;
-  --color-border-strong: #6e6e73;
+  --color-border: #e5e5ea;
+  --color-border-strong: #86868b;
 
   --color-accent: #0066cc;
   --color-accent-hover: #004c99;
-  --color-accent-soft: #eef5fc;
+  --color-accent-soft: #f0f6fc;
   --color-accent-text: #00468c;
   --color-on-accent: #ffffff;
 
@@ -26,7 +27,7 @@
   --color-err-border: #b42318;
   --color-err-text: #7a1912;
 
-  --color-info-bg: #eef5fc;
+  --color-info-bg: #f0f6fc;
   --color-info-border: #0066cc;
   --color-info-text: #00468c;
 
@@ -35,14 +36,14 @@
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  /* Tipografia escalonada */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
+  /* Tipografía escalonada */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-size-xs: 0.78rem;
   --font-size-sm: 0.9rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.65rem;
-  --font-size-hero: 2.2rem;
+  --font-size-lg: 1.2rem;
+  --font-size-xl: 1.75rem;
+  --font-size-hero: 2.35rem;
   --line-height-base: 1.5;
 
   /* Espaciado y radios */
@@ -51,11 +52,11 @@
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --space-6: 32px;
+  --space-6: 36px;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
 
   --touch-target-min: 40px;
@@ -67,6 +68,7 @@
     --color-border: #1d1d1f;
     --color-border-strong: #000000;
     --color-ink-muted: #1d1d1f;
+    --color-ink-secondary: #1d1d1f;
   }
 }
 

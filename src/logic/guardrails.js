@@ -3,10 +3,10 @@ export function evaluateGuardrails(input, build, totals) {
   const assumptions = [];
 
   if (!input.goal) {
-    assumptions.push("No se indico uso principal: se asume ofimatica como base minima.");
+    assumptions.push("No se indicó uso principal: se asume ofimática como base mínima.");
   }
   if (input.wants_upgradable === null || input.wants_upgradable === undefined) {
-    assumptions.push("No se indico si quieres ampliar en el futuro: se deja una base con ranuras libres.");
+    assumptions.push("No se indicó si quieres ampliar en el futuro: se deja una base con ranuras libres.");
   }
 
   const hasGpu = Boolean(build.gpu);
@@ -16,7 +16,7 @@ export function evaluateGuardrails(input, build, totals) {
     alerts.push({
       level: "error",
       code: "NO_VIDEO_OUTPUT",
-      message: "La CPU elegida no tiene grafica integrada y no hay GPU dedicada: el PC no dara imagen."
+      message: "La CPU elegida no tiene gráfica integrada y no hay GPU dedicada: el PC no dará imagen."
     });
   }
 
@@ -26,8 +26,8 @@ export function evaluateGuardrails(input, build, totals) {
       code: "NO_DEDICATED_GPU_FOR_HEAVY_TASK",
       message:
         input.goal === "gaming"
-          ? "Sin tarjeta grafica dedicada podras jugar solo a titulos ligeros o antiguos; para juegos exigentes necesitaras una GPU."
-          : "Sin tarjeta grafica dedicada, ejecutar modelos de IA en local sera lento o quedara limitado por memoria/potencia. Valora si te compensa usar la nube para cargas puntuales."
+          ? "Sin tarjeta gráfica dedicada podrás jugar solo a títulos ligeros o antiguos; para juegos exigentes necesitarás una GPU."
+          : "Sin tarjeta gráfica dedicada, ejecutar modelos de IA en local será lento o quedará limitado por memoria y potencia. Valora si te compensa usar la nube para cargas puntuales."
     });
   }
 
@@ -35,7 +35,7 @@ export function evaluateGuardrails(input, build, totals) {
     alerts.push({
       level: "error",
       code: "COOLER_TOO_TALL",
-      message: `El disipador (${build.cooler.specs.height_mm} mm) supera el maximo de la caja (${build.case.specs.max_cooler_mm} mm).`
+      message: `El disipador (${build.cooler.specs.height_mm} mm) supera el máximo de la caja (${build.case.specs.max_cooler_mm} mm).`
     });
   }
 
@@ -55,7 +55,7 @@ export function evaluateGuardrails(input, build, totals) {
       alerts.push({
         level: "warning",
         code: "LEGACY_SATA_LIMIT",
-        message: `Tienes ${sataNeeded} disco(s) SATA antiguos: revisa puertos SATA (${ports}), bahias (${bays}) o usa una carcasa/adaptador USB para los discos que uses ocasionalmente.`
+        message: `Tienes ${sataNeeded} disco(s) SATA antiguos: revisa puertos SATA (${ports}), bahías (${bays}) o usa una carcasa/adaptador USB para los discos que uses ocasionalmente.`
       });
     }
   }
@@ -64,7 +64,7 @@ export function evaluateGuardrails(input, build, totals) {
     alerts.push({
       level: "info",
       code: "DVI_ADAPTER_NEEDED",
-      message: "Las placas y graficas actuales priorizan HDMI/DisplayPort: necesitaras un cable o adaptador compatible con tu entrada DVI."
+      message: "Las placas y gráficas actuales priorizan HDMI/DisplayPort: necesitarás un cable o adaptador compatible con tu entrada DVI."
     });
   }
 
@@ -72,7 +72,7 @@ export function evaluateGuardrails(input, build, totals) {
     alerts.push({
       level: "info",
       code: "OPTICAL_USB_ALTERNATIVE",
-      message: "Esta caja no incluye bahia frontal para lector de CD/DVD: una lectora externa por USB evita usar una caja mas pesada o anticuada."
+      message: "Esta caja no incluye bahía frontal para lector de CD/DVD: una lectora externa por USB evita usar una caja más pesada o anticuada."
     });
   }
 
@@ -80,7 +80,7 @@ export function evaluateGuardrails(input, build, totals) {
     alerts.push({
       level: "warning",
       code: "HIGH_POWER_HEAT_NOISE_VS_LIGHT_QUIET",
-      message: `Pediste IA local con GPU y a la vez ligereza/silencio: la GPU anade peso (${build.case?.specs?.weight_kg ?? 5.5} kg + tarjeta), calor y ruido bajo carga.`
+      message: `Pediste IA local con GPU y a la vez ligereza/silencio: la GPU añade peso (${build.case?.specs?.weight_kg ?? 5.5} kg + tarjeta), calor y ruido bajo carga.`
     });
   }
 
@@ -88,7 +88,7 @@ export function evaluateGuardrails(input, build, totals) {
     alerts.push({
       level: "warning",
       code: "OVER_BUDGET",
-      message: `La configuracion estimada (${totals.estimated_eur} EUR) supera tu presupuesto indicado (${input.budget_eur} EUR).`
+      message: `La configuración estimada (${totals.estimated_eur} EUR) supera tu presupuesto indicado (${input.budget_eur} EUR).`
     });
   }
 

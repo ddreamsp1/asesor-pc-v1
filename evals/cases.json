@@ -1,14 +1,14 @@
 [
   {
     "id": "missing-data-fallback",
-    "description": "Sin datos concretos: arma base minima y advierte de limites sin GPU.",
+    "description": "Sin datos concretos: arma base mínima y advierte de límites sin GPU.",
     "input": {},
     "expectAlertCodes": ["NO_DEDICATED_GPU_FOR_HEAVY_TASK"],
     "expectAssumptionsCountMin": 1
   },
   {
     "id": "tight-budget-warning",
-    "description": "Presupuesto ajustado frente a configuracion de IA local con GPU.",
+    "description": "Presupuesto ajustado frente a configuración de IA local con GPU.",
     "input": {
       "goal": "local_ai",
       "want_gpu_now": true,
@@ -28,7 +28,7 @@
   },
   {
     "id": "legacy-hardware-bridge",
-    "description": "Conserva discos SATA, monitor DVI y lector optico.",
+    "description": "Conserva discos SATA, monitor DVI y lector óptico.",
     "input": {
       "goal": "office",
       "legacy_sata_drives": 3,

@@ -12,8 +12,8 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
   const zoneMarkup = zones
     .map((z) => {
       const active = selectedCategory === z.key;
-      const bgFill = active ? "var(--color-accent)" : "var(--color-accent-soft)";
-      const stroke = active ? "var(--color-accent-hover)" : "var(--color-accent)";
+      const bgFill = active ? "var(--color-accent)" : "var(--color-surface)";
+      const stroke = active ? "var(--color-accent-hover)" : "var(--color-border-strong)";
       const textFill = active ? "var(--color-on-accent)" : "var(--color-ink)";
       const marker = active ? " [Activa]" : "";
 
@@ -27,10 +27,10 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
           aria-label="Inspeccionar ${z.label}${marker}"
         >
           <rect
-            x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="7"
+            x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="8"
             fill="${bgFill}"
             stroke="${stroke}"
-            stroke-width="${active ? "3" : "1.5"}"
+            stroke-width="${active ? "2.5" : "1.25"}"
           />
           <text
             x="${z.x + z.w / 2}" y="${z.y + z.h / 2 + 4}"
@@ -46,29 +46,31 @@ export function renderPcDiagram(container, selectedCategory, onSelectCategory) {
     <svg
       viewBox="0 0 360 306"
       role="img"
-      aria-label="Esquema simplificado de zonas dentro de la torre ATX. Selecciona una zona para ver su ficha."
+      aria-label="Esquema arquitectónico minimalista de la torre ATX. Selecciona una zona para ver su ficha."
     >
       <rect
-        x="62" y="16" width="290" height="282" rx="12"
-        fill="var(--color-surface-elevated)"
+        x="62" y="16" width="290" height="282" rx="14"
+        fill="var(--color-surface)"
         stroke="var(--color-border)"
         stroke-width="1.5"
       />
       <text
         x="207" y="36"
-        text-anchor="middle" font-size="12" font-weight="700"
-        fill="var(--color-ink)"
+        text-anchor="middle" font-size="11.5" font-weight="600"
+        fill="var(--color-ink-muted)"
       >
-        Torre ATX · Zona: ${selectedCategory.toUpperCase()}
+        Arquitectura interior ATX · Pieza activa: ${selectedCategory.toUpperCase()}
       </text>
       <rect
-        x="114" y="54" width="160" height="180" rx="8"
-        fill="none" stroke="var(--color-border-strong)" stroke-dasharray="4 3"
+        x="114" y="54" width="160" height="180" rx="10"
+        fill="var(--color-surface-elevated)"
+        stroke="var(--color-border)"
+        stroke-dasharray="4 3"
       />
       <text
         x="194" y="67"
         text-anchor="middle" font-size="10" font-weight="600"
-        fill="var(--color-ink-muted)"
+        fill="var(--color-ink-secondary)"
       >
         Placa base ATX
       </text>

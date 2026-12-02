@@ -2,6 +2,7 @@ import catalog from "../data/components.json" with { type: "json" };
 import presetsData from "../data/presets.json" with { type: "json" };
 import { buildConfiguration } from "../logic/advisor.js";
 import { createStore } from "../logic/state.js";
+import { getMinimalIllustration } from "./illustrations.js";
 import { renderPcDiagram } from "./pc-diagram.js";
 import { renderComponentCard } from "./component-card.js";
 import { renderCartSummary } from "./cart-summary.js";
@@ -34,18 +35,21 @@ function renderPhase1(input) {
   const goals = [
     {
       id: "office",
-      title: "Trabajo diario y ofimatica",
-      desc: "Navegador, documentos, multitarea fluida, bajo ruido y consumo contenido."
+      title: "Trabajo diario y ofimática",
+      desc: "Navegador, documentos, multitarea fluida, bajo ruido y consumo contenido.",
+      meta: "Gráfica integrada · Silencioso"
     },
     {
       id: "local_ai",
       title: "IA en local",
-      desc: "Ejecutar modelos en tu equipo con margen de memoria y opcion de tarjeta grafica dedicada."
+      desc: "Ejecutar modelos en tu equipo con margen de memoria y opción de gráfica dedicada.",
+      meta: "32 GB RAM · Escalable a GPU"
     },
     {
       id: "gaming",
       title: "Juegos",
-      desc: "Rendimiento grafico y posibilidad de anadir o aprovechar potencia dedicada."
+      desc: "Rendimiento gráfico y margen térmico para títulos actuales o futuros.",
+      meta: "Enfoque gráfico · Ampliable"
     }
   ];
 
@@ -53,8 +57,10 @@ function renderPhase1(input) {
     <section class="phase-card-screen" aria-labelledby="p1-title">
       <div class="phase-intro">
         <span class="eyebrow">Fase 1 de 3</span>
-        <h2 id="p1-title">Para que vas a usar el ordenador?</h2>
-        <p>Empezamos por lo esencial. Podras afinar detalles despues sin llenar formularios de golpe.</p>
+        <h2 id="p1-title" class="editorial-heading">
+          Objetivo. <span class="editorial-heading-muted">¿Para qué vas a usar el ordenador?</span>
+        </h2>
+        <p>Empezamos por lo esencial. Podrás afinar detalles después sin rellenar formularios de golpe.</p>
       </div>
 
       <div class="choice-grid-3" role="group" aria-label="Elige el uso principal">
@@ -68,8 +74,12 @@ function renderPhase1(input) {
                 data-goal="${g.id}"
                 aria-pressed="${selected}"
               >
+                <div class="visual-illustration" aria-hidden="true">
+                  ${getMinimalIllustration(g.id, g.title)}
+                </div>
                 <span class="visual-choice-title">${g.title}</span>
                 <span class="visual-choice-desc">${g.desc}</span>
+                <span class="visual-choice-meta">${g.meta}</span>
               </button>
             `;
           })
@@ -77,7 +87,7 @@ function renderPhase1(input) {
       </div>
 
       <div class="phase-actions">
-        <span class="hint">Seleccion actual: <strong>${goals.find((g) => g.id === input.goal)?.title || "Ofimatica"}</strong></span>
+        <span class="hint">Seleccionado: <strong>${goals.find((g) => g.id === input.goal)?.title || "Ofimática"}</strong></span>
         <button type="button" class="primary-cta" id="go-phase-2">Continuar a enfoque</button>
       </div>
     </section>
@@ -108,8 +118,10 @@ function renderPhase2(input) {
     <section class="phase-card-screen" aria-labelledby="p2-title">
       <div class="phase-intro">
         <span class="eyebrow">Fase 2 de 3</span>
-        <h2 id="p2-title">Como prefieres empezar?</h2>
-        <p>Elige entre una base mas contenida y ampliable o incluir GPU dedicada ya desde el inicio.</p>
+        <h2 id="p2-title" class="editorial-heading">
+          Enfoque. <span class="editorial-heading-muted">¿Cómo prefieres empezar?</span>
+        </h2>
+        <p>Compara empezar con una base contenida y ampliable o incluir GPU dedicada desde el primer día.</p>
       </div>
 
       <div class="choice-grid-2" role="group" aria-label="Elige tu ritmo de compra">
@@ -119,8 +131,12 @@ function renderPhase2(input) {
           id="pick-essential"
           aria-pressed="${modeEssential}"
         >
+          <div class="visual-illustration" aria-hidden="true">
+            ${getMinimalIllustration("essential", "Base esencial y ampliable")}
+          </div>
           <span class="visual-choice-title">Base esencial y ampliable</span>
-          <span class="visual-choice-desc">Menor coste inicial, menos calor y ruido al principio, con ranuras libres para ampliar mas adelante.</span>
+          <span class="visual-choice-desc">Menor coste inicial, menos calor y ruido al principio, con ranuras libres para añadir tarjeta gráfica más adelante.</span>
+          <span class="visual-choice-meta">Sin GPU dedicada inicial · Ranuras libres</span>
         </button>
 
         <button
@@ -129,13 +145,17 @@ function renderPhase2(input) {
           id="pick-full-gpu"
           aria-pressed="${!modeEssential}"
         >
-          <span class="visual-choice-title">Con GPU dedicada desde el dia 1</span>
-          <span class="visual-choice-desc">Mayor potencia grafica y VRAM inmediata para IA local o juegos, a cambio de mas coste, calor y consumo.</span>
+          <div class="visual-illustration" aria-hidden="true">
+            ${getMinimalIllustration("full_gpu", "Con GPU dedicada desde el día 1")}
+          </div>
+          <span class="visual-choice-title">Con GPU dedicada desde el día 1</span>
+          <span class="visual-choice-desc">Mayor potencia gráfica y 16 GB de VRAM inmediatos para IA local o juegos, a cambio de más coste, calor y consumo.</span>
+          <span class="visual-choice-meta">+520 € · Máxima capacidad gráfica</span>
         </button>
       </div>
 
       <div class="phase-actions">
-        <button type="button" id="back-phase-1">Atras: Objetivo</button>
+        <button type="button" id="back-phase-1">Atrás: Objetivo</button>
         <button type="button" class="primary-cta" id="go-phase-3">Ver mi equipo</button>
       </div>
     </section>
@@ -184,19 +204,53 @@ function renderPhase3(state) {
     )
   ].join("");
 
+  const highlights = [
+    {
+      icon: "cpu",
+      text: result.build.cpu?.name || "Procesador base"
+    },
+    {
+      icon: "ram",
+      text: `${result.build.ram?.specs?.capacity_gb ?? 16} GB de memoria RAM`
+    },
+    {
+      icon: "storage",
+      text: `${result.build.storage?.specs?.capacity_gb ?? 1000} GB de almacenamiento SSD`
+    },
+    {
+      icon: result.build.gpu ? "gpu" : "case",
+      text: result.build.gpu ? "GPU dedicada de 16 GB VRAM" : "Gráfica integrada · Ampliable"
+    }
+  ];
+
   stageViewEl.innerHTML = `
     <div class="phase-card-screen" style="gap: var(--space-4);">
       <div class="phase-actions" style="border-top: 0; padding-top: 0; flex-wrap: wrap;">
         <div>
-          <span class="eyebrow">Fase 3 de 3 · Configuracion propuesta</span>
-          <h2 style="margin: 0; font-size: var(--font-size-xl);">Tu equipo en arquitectura ATX</h2>
+          <span class="eyebrow">Fase 3 de 3 · Configuración propuesta</span>
+          <h2 class="editorial-heading" style="margin-bottom: 0;">
+            Tu equipo ATX. <span class="editorial-heading-muted">Desde ${result.totals.estimated_eur} € estimados.</span>
+          </h2>
         </div>
         <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
           <button type="button" id="toggle-advanced-btn" aria-expanded="${showAdvanced}" aria-pressed="${showAdvanced}">
-            ${showAdvanced ? "Ocultar ajustes y guardarrailes" : "Ajustar preferencias y ver avisos"}
+            ${showAdvanced ? "Ocultar ajustes y avisos" : "Ajustar preferencias y avisos"}
           </button>
           <button type="button" id="restart-flow-btn">Cambiar objetivo</button>
         </div>
+      </div>
+
+      <div class="spec-highlights" aria-label="Resumen de especificaciones clave">
+        ${highlights
+          .map(
+            (h) => `
+            <div class="spec-highlight-item">
+              <div class="spec-highlight-icon" aria-hidden="true">${getMinimalIllustration(h.icon, h.text)}</div>
+              <span class="spec-highlight-label">${h.text}</span>
+            </div>
+          `
+          )
+          .join("")}
       </div>
 
       <div id="advanced-drawer" ${showAdvanced ? "" : "hidden"}>
@@ -204,7 +258,7 @@ function renderPhase3(state) {
           <strong>Ajustes opcionales y compatibilidad heredada</strong>
           <div class="drawer-grid">
             <div class="field">
-              <label for="budget-input">Presupuesto orientativo (EUR)</label>
+              <label for="budget-input">Presupuesto orientativo (€)</label>
               <input id="budget-input" type="number" min="300" step="50" value="${input.budget_eur ?? ""}" placeholder="Ej. 1000" />
             </div>
             <div class="field">
@@ -233,7 +287,7 @@ function renderPhase3(state) {
           </div>
 
           <div class="summary-box">
-            <strong>Plan de ampliacion:</strong>
+            <strong>Plan de ampliación:</strong>
             <ul>
               ${result.upgradePlan.map((line) => `<li>${line}</li>`).join("")}
             </ul>
