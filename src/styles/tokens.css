@@ -1,18 +1,18 @@
 :root {
   /* Superficies y tipografía limpia con jerarquía editorial (WCAG AA >= 4.5:1) */
-  --color-bg: #f5f5f7;
+  --color-bg: #f1f4f8;
   --color-surface: #ffffff;
-  --color-surface-elevated: #fbfbfd;
-  --color-ink: #1d1d1f;
-  --color-ink-secondary: #6e6e73;
-  --color-ink-muted: #515154;
-  --color-border: #e5e5ea;
-  --color-border-strong: #86868b;
+  --color-surface-elevated: #f6f8fb;
+  --color-ink: #172437;
+  --color-ink-secondary: #526174;
+  --color-ink-muted: #59697c;
+  --color-border: #dce4ee;
+  --color-border-strong: #9eafc2;
 
-  --color-accent: #0066cc;
-  --color-accent-hover: #004c99;
-  --color-accent-soft: #f0f6fc;
-  --color-accent-text: #00468c;
+  --color-accent: #1769e0;
+  --color-accent-hover: #1054b7;
+  --color-accent-soft: #edf4ff;
+  --color-accent-text: #124a9c;
   --color-on-accent: #ffffff;
 
   --color-ok-bg: #eef7f1;
@@ -32,7 +32,7 @@
   --color-info-text: #00468c;
 
   /* Foco visible de teclado */
-  --focus-ring-color: #0066cc;
+  --focus-ring-color: #1769e0;
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
