@@ -1,3 +1,5 @@
+import { getMinimalIllustration } from "./illustrations.js";
+
 export function renderCartSummary(container, { result, selectedCategory, onSelectCategory, onToggleGpu }) {
   const activeItems = result.activeItems || [];
   const budget = result.input?.budget_eur ?? null;
@@ -6,10 +8,10 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
 
   const budgetLine =
     budget === null
-      ? `<span class="hint">Sin límite de presupuesto fijado (opcional)</span>`
+      ? `<span class="hint">Añade un presupuesto para ver cuánto margen tienes.</span>`
       : diffBudget >= 0
-        ? `<span class="budget-ok">[OK] Dentro de presupuesto (+${diffBudget} € de margen sobre ${budget} €)</span>`
-        : `<span class="budget-over">[Aviso] +${Math.abs(diffBudget)} € por encima de tu presupuesto (${budget} €)</span>`;
+        ? `<span class="budget-ok">Te quedan ${diffBudget} € de margen sobre tu presupuesto.</span>`
+        : `<span class="budget-over">Superas tu presupuesto por ${Math.abs(diffBudget)} €.</span>`;
 
   const rowsHtml = activeItems
     .map((item) => {
@@ -22,10 +24,15 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
             class="cart-item-btn"
             data-select-cat="${item.category}"
             aria-pressed="${isSelected}"
+            aria-label="Ver detalles de ${item.name}"
           >
+            <span class="cart-item-thumb" aria-hidden="true">
+              ${getMinimalIllustration(item.category, item.name)}
+            </span>
             <span class="cart-item-main">
-              <strong>${item.name}</strong>
-              <span class="cart-item-cat">${item.category.toUpperCase()}</span>
+              <span class="cart-item-cat">${item.category.toUpperCase()} · 1 unidad</span>
+              <strong class="cart-item-name">${item.name}</strong>
+              <span class="cart-item-detail-link">Ver detalles</span>
             </span>
             <span class="cart-item-price">${price} €</span>
           </button>
@@ -36,30 +43,52 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
 
   const gpuIncluded = Boolean(result.build?.gpu);
   const gpuActionLabel = gpuIncluded
-    ? "Quitar GPU (-520 €)"
-    : "Añadir GPU (+520 €)";
+    ? "Quitar tarjeta gráfica"
+    : "Añadir tarjeta gráfica";
 
   container.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+    <div class="cart-heading">
       <div>
-        <strong>${activeItems.length} piezas incluidas</strong>
-        <div class="hint">Consumo base estimado: ~${result.totals?.estimated_watts ?? 0} W</div>
+        <span class="cart-kicker">Tu cesta</span>
+        <strong class="cart-title">Configuración PC</strong>
+        <span class="hint">${activeItems.length} artículos · ${result.totals?.estimated_watts ?? 0} W estimados</span>
       </div>
-      <button type="button" id="cart-toggle-gpu-btn" aria-pressed="${gpuIncluded}">
-        ${gpuActionLabel}
-      </button>
+      <span class="cart-count-badge" aria-hidden="true">${activeItems.length}</span>
     </div>
 
-    <ul class="cart-list">
+    <ul class="cart-list" aria-label="Piezas incluidas en la configuración">
       ${rowsHtml}
     </ul>
 
+    <button
+      type="button"
+      class="cart-gpu-toggle ${gpuIncluded ? "is-included" : ""}"
+      id="cart-toggle-gpu-btn"
+      aria-pressed="${gpuIncluded}"
+    >
+      <span class="cart-gpu-toggle-icon" aria-hidden="true">${gpuIncluded ? "−" : "+"}</span>
+      <span class="cart-gpu-toggle-copy">
+        <strong>${gpuActionLabel}</strong>
+        <small>${gpuIncluded ? "Retirar de la configuración" : "Ampliar el rendimiento gráfico"}</small>
+      </span>
+      <span class="cart-gpu-toggle-price">${gpuIncluded ? "−520 €" : "+520 €"}</span>
+    </button>
+
     <div class="cart-footer">
-      <div class="cart-total-row">
-        <span>Total estimado</span>
+      <div class="cart-subtotal-row">
+        <span>Subtotal estimado</span>
         <strong>${totalEur} €</strong>
       </div>
-      <div>${budgetLine}</div>
+      <div class="cart-shipping-row">
+        <span>Envío</span>
+        <span>Se calcula en tienda</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Total de componentes</span>
+        <strong>${totalEur} €</strong>
+      </div>
+      <div class="cart-budget-line">${budgetLine}</div>
+      <p class="cart-disclaimer">Precios orientativos. Esta demo no procesa compras ni calcula gastos de envío.</p>
     </div>
   `;
 
