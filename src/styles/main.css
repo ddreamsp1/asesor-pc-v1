@@ -154,17 +154,22 @@ h1, h2, p { margin: 0; }
 /* Precios en gris oscuro; el total se mantiene en negro */
 .price-value { color: #515154; }
 
-/* Aviso de demo: banner destacado, siempre visible */
-.demo-banner {
-  background: #ffd60a;
-  color: #1d1d1f;
-  padding: 14px 24px;
+/* Aviso de demo: franja fina y sobria, siempre visible */
+.demo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 24px;
+  background: #fbf3d5;
+  color: #5c4a12;
+  font-size: 12.5px;
+  line-height: 1.35;
   text-align: center;
-  font-size: 16px;
-  line-height: 1.4;
-  border-bottom: 2px solid #1d1d1f;
+  border-bottom: 1px solid #ecdfae;
 }
-.demo-banner strong { font-size: 19px; letter-spacing: 0.02em; text-transform: uppercase; }
+.demo-strip strong { font-weight: 600; }
+.demo-dot { width: 6px; height: 6px; border-radius: 50%; background: #b38600; flex: none; }
 
 /* Tipo de equipo y aviso de contexto junto al esquema */
 .profile { background: var(--card); border-radius: var(--radius-md); padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
@@ -177,7 +182,7 @@ h1, h2, p { margin: 0; }
 .impact { margin: 6px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 
 /* Cabecera fija con contexto y aviso de demo */
-.top-sticky { position: sticky; top: 0; z-index: 30; }
+.top-sticky { position: sticky; top: 0; z-index: 30; background: var(--bg); }
 .site-header { position: relative; background: rgba(245, 245, 247, 0.94); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
 .site-header-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px 6px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .site-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
@@ -190,9 +195,9 @@ h1, h2, p { margin: 0; }
 
 /* Equipo: esquema + explicación a la izquierda, carrito fijo a la derecha */
 .equipo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
-.panel-cart { top: 170px; }
+.panel-cart { top: 130px; }
 .equipo-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.panel-cart { position: sticky; top: 170px; display: flex; flex-direction: column; gap: 10px; padding: 24px; }
+.panel-cart { position: sticky; top: 130px; display: flex; flex-direction: column; gap: 10px; padding: 24px; }
 .cart-list { display: flex; flex-direction: column; gap: 4px; }
 .cart-row {
   display: grid;
