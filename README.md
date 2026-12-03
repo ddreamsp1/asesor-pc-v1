@@ -2,12 +2,12 @@
 
 # Asesor PC V1
 
-Configurador estático de ordenador de escritorio por fases. Incluye un esquema 2D interactivo, fichas de componentes con datos medibles y un catálogo de piezas con precios de demostración. No procesa compras ni necesita credenciales en el navegador.
+Configurador estático de ordenador de escritorio: uso, propuesta, espacio para gráfica y detalle de cada pieza. Incluye un esquema 2D interactivo, fichas de componentes con datos medibles y un catálogo de piezas con precios de demostración. No procesa compras ni necesita credenciales en el navegador.
 
 ## Novedades de esta versión
 
-- **Esquema 2D interactivo (`src/ui/pc-diagram.js`):** Piezas con siluetas diferenciadas, selección con ratón o teclado y GPU opcional.
-- **Fichas medibles (`src/ui/component-card.js`):** Muestra solo especificaciones disponibles, con unidades y marca/modelo.
+- **Esquema 2D interactivo (`src/ui/schematic.js`):** Cada pieza se selecciona con ratón o teclado; muestra el espacio reservado para gráfica.
+- **Detalle de pieza (`src/ui/piece-copy.js`):** Explica qué hace cada pieza, dónde va y qué implica cambiarla, con alternativas compatibles en "Cambiar pieza".
 - **Precios y stock de demostración:** Snapshot inicial del catálogo en `src/data/catalog.json`. La lista de componentes compatibles está en `src/data/catalog-source.json`; se excluyen reacondicionados.
 - **Atribución:** La interfaz indica GitHub Copilot y deja claro que no se ha declarado un modelo concreto.
 

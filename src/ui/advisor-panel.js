@@ -1,422 +1,420 @@
-import catalog from "../data/components.json" with { type: "json" };
+// Controlador del asesor: guarda el estado, decide la pantalla y responde a los clics.
+// Flujo: uso → ordenador propuesto → espacio para gráfica → ordenador final → detalle de pieza.
+
+import components from "../data/components.json" with { type: "json" };
 import priceCatalog from "../data/catalog.json" with { type: "json" };
 import presetsData from "../data/presets.json" with { type: "json" };
 import { buildConfiguration } from "../logic/advisor.js";
+import { normalizeInput } from "../logic/input.js";
+import { planParts } from "../logic/selection.js";
+import { candidatesFor } from "../logic/catalog.js";
+import { rebalanceBuild } from "../logic/compatibility.js";
 import { createStore } from "../logic/state.js";
-import { getMinimalIllustration } from "./illustrations.js";
-import { renderPcDiagram } from "./pc-diagram.js";
-import { renderComponentCard } from "./component-card.js";
-import { renderCartSummary } from "./cart-summary.js";
+import { renderSchematic } from "./schematic.js";
+import { PIECE_COPY, SLOT_LABEL, SLOT_ORDER } from "./piece-copy.js";
 import { escapeHtml, formatEur } from "./format.js";
 
+const CATALOG = { components: components.components ?? components, priceCatalog };
+
+const GOALS = [
+  {
+    id: "office",
+    title: "Trabajo y ofimática",
+    desc: "Navegar, documentos y varias ventanas a la vez. Silencioso y de bajo consumo."
+  },
+  {
+    id: "local_ai",
+    title: "IA en local",
+    desc: "Ejecutar modelos de IA en tu propio equipo. Necesita memoria y, según el caso, una gráfica."
+  },
+  {
+    id: "gaming",
+    title: "Juegos",
+    desc: "Rendimiento gráfico para títulos actuales. Necesita una tarjeta gráfica dedicada."
+  }
+];
+
 const store = createStore({
-  input: { ...presetsData.presets[0].input },
-  selectedCategory: "cpu",
-  phase: 1,
-  showAdvanced: false
+  step: "uso",
+  input: { ...presetsData.presets[1].input },
+  reserveGpu: true,
+  overrides: {},
+  slot: null,
+  showSummary: false,
+  notice: null
 });
 
-const stageViewEl = document.getElementById("stage-view");
+const stage = document.getElementById("stage-view");
 
-function renderPhaseNav(activePhase) {
-  document.querySelectorAll(".phase-pill").forEach((btn) => {
-    const p = Number(btn.getAttribute("data-phase"));
-    const isCurrent = p === activePhase;
-    btn.setAttribute("aria-pressed", String(isCurrent));
-    btn.classList.toggle("active", isCurrent);
-  });
+// --- Cálculo ------------------------------------------------------------------
+
+function view(state) {
+  const plan = planParts(normalizeInput(state.input).input);
+  const componentIdFor = (slot) => (slot === "gpu" ? plan.optionalGpu : plan[slot]);
+  const optionsFor = (slot) => {
+    const id = componentIdFor(slot);
+    return id ? candidatesFor(id, CATALOG) : [];
+  };
+  const result = buildConfiguration(state.input, CATALOG, state.overrides);
+  return { result, componentIdFor, optionsFor };
 }
 
-function badgeForLevel(level) {
-  if (level === "error") return "[Bloqueo]";
-  if (level === "warning") return "[Aviso]";
-  return "[Nota]";
+const totalOf = (build) =>
+  Object.values(build).reduce((sum, part) => sum + (typeof part?.specs?.price_eur === "number" ? part.specs.price_eur : 0), 0);
+
+const shortName = (part) => (part?.name || "").split("|")[0].trim();
+const brandOf = (part) => part?.brand || part?.source?.brand || "";
+const modelLine = (part) => {
+  const brand = brandOf(part);
+  const name = shortName(part);
+  if (!brand || name.toLowerCase().startsWith(brand.toLowerCase())) return name;
+  return `${brand} · ${name}`;
+};
+
+const signedEur = (delta) => {
+  if (Math.abs(delta) < 0.005) return "Mismo precio";
+  return delta > 0 ? `+${formatEur(delta)}` : `−${formatEur(Math.abs(delta))}`;
+};
+
+// --- Piezas de texto ----------------------------------------------------------
+
+function header(label) {
+  return `
+    <header class="app-header">
+      <span class="brand">Asesor PC</span>
+      <span class="step-label">${escapeHtml(label)}</span>
+    </header>`;
 }
 
-function renderPhase1(input) {
-  const goals = [
-    {
-      id: "office",
-      title: "Trabajo diario y ofimática",
-      desc: "Navegador, documentos, multitarea fluida, bajo ruido y consumo contenido.",
-      meta: "Gráfica integrada · Silencioso"
-    },
-    {
-      id: "local_ai",
-      title: "IA en local",
-      desc: "Ejecutar modelos en tu equipo con margen de memoria y opción de gráfica dedicada.",
-      meta: "32 GB RAM · Escalable a GPU"
-    },
-    {
-      id: "gaming",
-      title: "Juegos",
-      desc: "Rendimiento gráfico y margen térmico para títulos actuales o futuros.",
-      meta: "Enfoque gráfico · Ampliable"
-    }
-  ];
-
-  stageViewEl.innerHTML = `
-    <section class="phase-card-screen" aria-labelledby="p1-title">
-      <div class="phase-intro">
-        <span class="eyebrow">Fase 1 de 3</span>
-        <h2 id="p1-title" class="editorial-heading">
-          Objetivo. <span class="editorial-heading-muted">¿Para qué vas a usar el ordenador?</span>
-        </h2>
-        <p>Empezamos por lo esencial. Podrás afinar detalles después sin rellenar formularios de golpe.</p>
-      </div>
-
-      <div class="choice-grid-3" role="group" aria-label="Elige el uso principal">
-        ${goals
-          .map((g) => {
-            const selected = input.goal === g.id;
-            return `
-              <button
-                type="button"
-                class="visual-choice ${selected ? "is-selected" : ""}"
-                data-goal="${g.id}"
-                aria-pressed="${selected}"
-              >
-                <div class="visual-illustration" aria-hidden="true">
-                  ${getMinimalIllustration(g.id, g.title)}
-                </div>
-                <span class="visual-choice-title">${g.title}</span>
-                <span class="visual-choice-desc">${g.desc}</span>
-                <span class="visual-choice-meta">${g.meta}</span>
-              </button>
-            `;
-          })
-          .join("")}
-      </div>
-
-      <div class="phase-actions">
-        <span class="hint">Seleccionado: <strong>${goals.find((g) => g.id === input.goal)?.title || "Ofimática"}</strong></span>
-        <button type="button" class="primary-cta" id="go-phase-2">Continuar a enfoque</button>
-      </div>
-    </section>
-  `;
-
-  stageViewEl.querySelectorAll("[data-goal]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const goal = btn.getAttribute("data-goal");
-      store.setState({
-        input: {
-          ...store.getState().input,
-          goal,
-          want_gpu_now: goal === "office" ? false : store.getState().input.want_gpu_now
-        }
-      });
-    });
-  });
-
-  document.getElementById("go-phase-2").addEventListener("click", () => {
-    store.setState({ phase: 2 });
-  });
+function alertsList(result) {
+  const items = result.alerts.slice(0, 3);
+  if (!items.length) return "";
+  return `
+    <ul class="notes">
+      ${items.map((a) => `<li class="note note-${escapeHtml(a.level)}">${escapeHtml(a.message)}</li>`).join("")}
+    </ul>`;
 }
 
-function renderPhase2(input) {
-  const modeEssential = !input.want_gpu_now;
-  const gpuProductIds = priceCatalog.component_options?.["gpu-local-ai"] || [];
-  const gpuProducts = gpuProductIds
-    .map((id) => priceCatalog.products?.[String(id)])
-    .filter(Boolean);
-  const availableGpu = gpuProducts.find((product) => product.in_stock) || gpuProducts[0];
-  const gpuPriceLabel =
-    availableGpu?.in_stock === false
-      ? "Sin stock"
-      : typeof availableGpu?.price_eur === "number"
-        ? `+${formatEur(availableGpu.price_eur)}`
-        : "Precio no publicado";
-  const gpuStockLabel =
-    availableGpu?.in_stock === false
-      ? "Alternativas sin stock"
-      : availableGpu?.in_stock === true
-        ? "Precio de demostración"
-        : "Disponibilidad no consultada";
-  const gpuModel = availableGpu?.name || "tarjeta gráfica dedicada";
-  const gpuVram = availableGpu?.specs?.vram_gb;
-  const gpuBenefit = typeof gpuVram === "number" ? `${gpuVram} GB de VRAM` : "memoria gráfica dedicada";
-  const gpuDescription =
-    availableGpu?.in_stock === false
-      ? `La última opción consultada es ${gpuModel} con ${gpuBenefit}, pero ahora no hay stock de las alternativas revisadas.`
-      : `Incluye ${gpuModel} con ${gpuBenefit}. Una GPU dedicada puede aumentar la capacidad gráfica para IA local o juegos, a cambio de más coste, calor y consumo.`;
+// --- Pantallas ----------------------------------------------------------------
 
-  stageViewEl.innerHTML = `
-    <section class="phase-card-screen" aria-labelledby="p2-title">
-      <div class="phase-intro">
-        <span class="eyebrow">Fase 2 de 3</span>
-        <h2 id="p2-title" class="editorial-heading">
-          Enfoque. <span class="editorial-heading-muted">¿Cómo prefieres empezar?</span>
-        </h2>
-        <p>Compara empezar con una base contenida y ampliable o incluir GPU dedicada desde el primer día.</p>
+function screenUso(state) {
+  return `
+    <section class="screen">
+      ${header("Paso 1 de 3")}
+      <div class="screen-intro">
+        <h1>¿Para qué vas a usar tu ordenador?</h1>
+        <p class="lead">Elige lo que más se parezca a tu día a día.</p>
       </div>
-
-      <div class="choice-grid-2" role="group" aria-label="Elige tu ritmo de compra">
-        <button
-          type="button"
-          class="visual-choice ${modeEssential ? "is-selected" : ""}"
-          id="pick-essential"
-          aria-pressed="${modeEssential}"
-        >
-          <div class="visual-illustration" aria-hidden="true">
-            ${getMinimalIllustration("essential", "Base esencial y ampliable")}
-          </div>
-          <span class="visual-choice-title">Base esencial y ampliable</span>
-          <span class="visual-choice-desc">Menor coste inicial, menos calor y ruido al principio, con ranuras libres para añadir tarjeta gráfica más adelante.</span>
-          <span class="visual-choice-meta">Sin GPU dedicada inicial · Ranuras libres</span>
-        </button>
-
-        <button
-          type="button"
-          class="visual-choice ${!modeEssential ? "is-selected" : ""}"
-          id="pick-full-gpu"
-          aria-pressed="${!modeEssential}"
-        >
-          <div class="visual-illustration" aria-hidden="true">
-            ${getMinimalIllustration("full_gpu", "Con GPU dedicada desde el día 1")}
-          </div>
-          <span class="visual-choice-title">Con GPU dedicada desde el día 1</span>
-          <span class="visual-choice-desc">${escapeHtml(gpuDescription)}</span>
-          <span class="visual-choice-meta">${escapeHtml(gpuPriceLabel)} · ${escapeHtml(gpuStockLabel)}</span>
-        </button>
+      <div class="choice-row">
+        ${GOALS.map(
+          (goal) => `
+          <button type="button" class="choice ${state.input.goal === goal.id ? "is-selected" : ""}"
+            data-action="goal" data-value="${goal.id}" aria-pressed="${state.input.goal === goal.id}">
+            <span class="choice-title">${escapeHtml(goal.title)}</span>
+            <span class="choice-desc">${escapeHtml(goal.desc)}</span>
+          </button>`
+        ).join("")}
       </div>
-
-      <div class="phase-actions">
-        <button type="button" id="back-phase-1">Atrás: Objetivo</button>
-        <button type="button" class="primary-cta" id="go-phase-3">Ver mi equipo</button>
-      </div>
-    </section>
-  `;
-
-  document.getElementById("pick-essential").addEventListener("click", () => {
-    store.setState({ input: { ...store.getState().input, want_gpu_now: false } });
-  });
-
-  document.getElementById("pick-full-gpu").addEventListener("click", () => {
-    store.setState({ input: { ...store.getState().input, want_gpu_now: true } });
-  });
-
-  document.getElementById("back-phase-1").addEventListener("click", () => {
-    store.setState({ phase: 1 });
-  });
-
-  document.getElementById("go-phase-3").addEventListener("click", () => {
-    store.setState({ phase: 3 });
-  });
+      <footer class="screen-footer">
+        <span></span>
+        <button type="button" class="cta" data-action="go" data-to="ordenador">Continuar</button>
+      </footer>
+    </section>`;
 }
 
-function renderPhase3(state) {
-  const result = buildConfiguration(state.input, { ...catalog, priceCatalog });
-  const { input, selectedCategory, showAdvanced } = state;
-
-  const categories = [
-    { cat: "cpu", label: "CPU", item: result.build.cpu },
-    { cat: "motherboard", label: "Placa", item: result.build.motherboard },
-    { cat: "ram", label: "RAM", item: result.build.ram },
-    { cat: "storage", label: "Disco", item: result.build.storage },
-    { cat: "cooler", label: "Disipador", item: result.build.cooler },
-    { cat: "psu", label: "Fuente", item: result.build.psu },
-    { cat: "case", label: "Caja", item: result.build.case },
-    { cat: "gpu", label: "GPU", item: result.build.gpu }
-  ];
-
-  const activeEntry = categories.find((c) => c.cat === selectedCategory);
-
-  const alertHtml = [
-    ...result.assumptions.map(
-      (a) => `<div class="alert info"><span class="alert-badge">[Supuesto]</span> ${escapeHtml(a)}</div>`
-    ),
-    ...result.alerts.map(
-      (al) => `<div class="alert ${al.level}"><span class="alert-badge">${badgeForLevel(al.level)}</span> ${escapeHtml(al.message)}</div>`
-    )
-  ].join("");
-
-  const highlights = [
-    {
-      icon: "cpu",
-      text: result.build.cpu?.name || "Procesador base"
-    },
-    {
-      icon: "ram",
-      text: `${result.build.ram?.specs?.capacity_gb ?? 16} GB de memoria RAM`
-    },
-    {
-      icon: "storage",
-      text: `${result.build.storage?.specs?.capacity_gb ?? 1000} GB de almacenamiento SSD`
-    },
-    {
-      icon: result.build.gpu ? "gpu" : "case",
-      text: result.build.gpu
-        ? typeof result.build.gpu.specs?.vram_gb === "number"
-          ? `GPU dedicada de ${result.build.gpu.specs.vram_gb} GB VRAM`
-          : "GPU dedicada · VRAM no publicada"
-        : "Gráfica integrada · Ampliable"
-    }
-  ];
-
-  stageViewEl.innerHTML = `
-    <div class="phase-card-screen" style="gap: var(--space-4);">
-      <div class="phase-actions" style="border-top: 0; padding-top: 0; flex-wrap: wrap;">
+function configurationList(result) {
+  return SLOT_ORDER.filter((slot) => result.build[slot])
+    .map(
+      (slot) => `
+      <div class="row">
         <div>
-          <span class="eyebrow">Fase 3 de 3 · Configuración propuesta</span>
-          <h2 class="editorial-heading" style="margin-bottom: 0;">
-            Tu equipo ATX. <span class="editorial-heading-muted">Desde ${formatEur(result.totals.estimated_eur)} estimados.</span>
-          </h2>
+          <div class="cat">${escapeHtml(SLOT_LABEL[slot])}</div>
+          <div class="model">${escapeHtml(modelLine(result.build[slot]))}</div>
         </div>
-        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
-          <button type="button" id="toggle-advanced-btn" aria-expanded="${showAdvanced}" aria-pressed="${showAdvanced}">
-            ${showAdvanced ? "Ocultar ajustes y avisos" : "Ajustar preferencias y avisos"}
+        <span class="price">${formatEur(result.build[slot].specs.price_eur)}</span>
+      </div>`
+    )
+    .join("");
+}
+
+function screenOrdenador(state, v, isFinal) {
+  const { result } = v;
+  const pieces = SLOT_ORDER.filter((slot) => result.build[slot]).length;
+  const reservedNote = state.reserveGpu ? " · espacio reservado para gráfica" : "";
+  return `
+    <section class="screen">
+      ${header(isFinal ? "Tu ordenador" : "Paso 2 de 3")}
+      ${state.notice ? `<div class="notice" role="status">${escapeHtml(state.notice)}</div>` : ""}
+      <div class="split">
+        <section class="panel panel-visual">
+          ${renderSchematic(result.build, { reserveGpu: state.reserveGpu })}
+          <span class="caption">Toca una pieza para ver qué hace y cómo cambiarla.</span>
+        </section>
+        <section class="panel panel-list">
+          <div class="panel-head">
+            <span class="panel-title">Tu configuración</span>
+            <span class="muted">${pieces} piezas</span>
+          </div>
+          ${configurationList(result)}
+          <div class="total-block">
+            <div class="total-line">
+              <span class="muted">Total estimado</span>
+              <span class="total">${formatEur(result.totals.estimated_eur)}</span>
+            </div>
+            <span class="muted small">${result.totals.estimated_watts} W estimados · Precios de demostración${escapeHtml(reservedNote)}</span>
+            ${alertsList(result)}
+          </div>
+          <div class="screen-footer compact">
+            <button type="button" class="link" data-action="change-use">Cambiar uso</button>
+            ${
+              isFinal
+                ? `<button type="button" class="cta" data-action="go" data-to="espacio">Cambiar espacio para gráfica</button>`
+                : `<button type="button" class="cta" data-action="go" data-to="espacio">Continuar</button>`
+            }
+          </div>
+        </section>
+      </div>
+    </section>`;
+}
+
+function screenEspacio(state, v) {
+  const yes = state.reserveGpu;
+  return `
+    <section class="screen">
+      ${header("Paso 3 de 3")}
+      <div class="screen-intro">
+        <h1>¿Dejamos sitio para una gráfica?</h1>
+        <p class="lead">No la compras ahora. Solo decides si la caja y la fuente quedan preparadas para añadirla más adelante.</p>
+      </div>
+      <div class="split">
+        <section class="panel panel-visual">
+          ${renderSchematic(v.result.build, { reserveGpu: yes })}
+        </section>
+        <section class="stack">
+          <button type="button" class="choice wide ${yes ? "is-selected" : ""}" data-action="reserve" data-value="yes" aria-pressed="${yes}">
+            <span class="choice-title">Sí, dejar espacio</span>
+            <span class="choice-desc">La caja admite gráficas de hasta 310 mm. La fuente de 850 W tiene margen para una tarjeta de unos 180 W.</span>
           </button>
-          <button type="button" id="restart-flow-btn">Cambiar objetivo</button>
-        </div>
-      </div>
-
-      <div class="spec-highlights" aria-label="Resumen de especificaciones clave">
-        ${highlights
-          .map(
-            (h) => `
-            <div class="spec-highlight-item">
-              <div class="spec-highlight-icon" aria-hidden="true">${getMinimalIllustration(h.icon, h.text)}</div>
-              <span class="spec-highlight-label">${escapeHtml(h.text)}</span>
-            </div>
-          `
-          )
-          .join("")}
-      </div>
-
-      <div id="advanced-drawer" ${showAdvanced ? "" : "hidden"}>
-        <div class="drawer-panel">
-          <strong>Ajustes opcionales y compatibilidad heredada</strong>
-          <div class="drawer-grid">
-            <div class="field">
-              <label for="budget-input">Presupuesto orientativo (€)</label>
-              <input id="budget-input" type="number" min="300" step="50" value="${input.budget_eur ?? ""}" placeholder="Ej. 1000" />
-            </div>
-            <div class="field">
-              <label for="sata-input">Discos SATA antiguos</label>
-              <input id="sata-input" type="number" min="0" max="6" value="${input.legacy_sata_drives ?? 0}" />
-            </div>
+          <button type="button" class="choice wide ${!yes ? "is-selected" : ""}" data-action="reserve" data-value="no" aria-pressed="${!yes}">
+            <span class="choice-title">No, no lo necesito</span>
+            <span class="choice-desc">Tu configuración queda como está, sin espacio reservado.</span>
+          </button>
+          <div class="screen-footer compact">
+            <span class="muted">Total sin cambios: <strong>${formatEur(v.result.totals.estimated_eur)}</strong></span>
+            <button type="button" class="cta" data-action="go" data-to="final">Ver mi ordenador final</button>
           </div>
-
-          <div class="drawer-grid">
-            <label class="checkbox-row">
-              <input id="light-quiet-check" type="checkbox" ${input.prefer_light_quiet ? "checked" : ""} />
-              <span>Priorizar ligereza y silencio</span>
-            </label>
-            <label class="checkbox-row">
-              <input id="dvi-check" type="checkbox" ${input.monitor_dvi_only ? "checked" : ""} />
-              <span>Monitor solo DVI</span>
-            </label>
-            <label class="checkbox-row">
-              <input id="optical-check" type="checkbox" ${input.needs_optical_drive ? "checked" : ""} />
-              <span>Necesito lector CD/DVD</span>
-            </label>
-          </div>
-
-          <div class="alerts-box">
-            ${alertHtml || `<div class="alert info"><span class="alert-badge">[OK]</span> Sin alertas activas.</div>`}
-          </div>
-
-          <div class="summary-box">
-            <strong>Plan de ampliación:</strong>
-            <ul>
-              ${result.upgradePlan.map((line) => `<li>${line}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="result-grid">
-        <section class="surface-box" aria-label="Esquema y ficha de componente">
-          <div id="pc-diagram" class="diagram-container"></div>
-          <div id="component-selector" class="component-tabs" role="group" aria-label="Piezas"></div>
-          <div id="component-card"></div>
-        </section>
-
-        <section class="surface-box" aria-label="Resumen de compra">
-          <h2>Resumen de compra</h2>
-          <div id="shopping-cart"></div>
         </section>
       </div>
-    </div>
-  `;
+    </section>`;
+}
 
-  renderPcDiagram(
-    document.getElementById("pc-diagram"),
-    selectedCategory,
-    (cat) => store.setState({ selectedCategory: cat }),
-    Boolean(result.build.gpu)
-  );
+function alternativeStatus(rebalanced) {
+  if (rebalanced.unresolved.length) return "No encaja y no hay alternativa en el catálogo";
+  if (rebalanced.changes.length) {
+    return `Cambia también: ${rebalanced.changes.map((c) => SLOT_LABEL[c.slot].toLowerCase()).join(", ")}`;
+  }
+  return "Encaja con tu equipo";
+}
 
-  const selectorEl = document.getElementById("component-selector");
-  selectorEl.innerHTML = categories
-    .map((c) => {
-      const active = selectedCategory === c.cat;
-      return `<button type="button" data-cat-btn="${c.cat}" aria-pressed="${active}">${c.label}</button>`;
+function alternativesBlock(state, v, slot) {
+  const current = v.result.build[slot];
+  const options = v.optionsFor(slot);
+  if (!options.length) {
+    return `<p class="muted">No hay otras opciones en el catálogo para esta pieza.</p>`;
+  }
+  const baseTotal = totalOf(v.result.build);
+  return options
+    .map((candidate) => {
+      const isCurrent = current?.source?.product_id === candidate.source.product_id;
+      const rebalanced = isCurrent
+        ? null
+        : rebalanceBuild(v.result.build, slot, candidate, v.optionsFor);
+      const delta = rebalanced ? totalOf(rebalanced.build) - baseTotal : 0;
+      const blocked = rebalanced?.unresolved.length > 0;
+      return `
+        <div class="alt ${isCurrent ? "is-current" : ""}">
+          <div class="alt-info">
+            <span class="alt-name">${escapeHtml(modelLine(candidate))}</span>
+            <span class="muted small">${isCurrent ? "Pieza actual" : escapeHtml(alternativeStatus(rebalanced))}</span>
+          </div>
+          <span class="alt-price">${formatEur(candidate.specs.price_eur)}${isCurrent ? "" : ` · ${escapeHtml(signedEur(delta))}`}</span>
+          ${
+            isCurrent
+              ? ""
+              : `<button type="button" class="pill" data-action="alt" data-slot="${slot}" data-product="${candidate.source.product_id}" ${blocked ? "disabled" : ""}>Cambiar</button>`
+          }
+        </div>`;
     })
     .join("");
+}
 
-  selectorEl.querySelectorAll("[data-cat-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      store.setState({ selectedCategory: btn.getAttribute("data-cat-btn") });
-    });
-  });
+function screenPieza(state, v) {
+  const slot = state.slot;
+  const label = SLOT_LABEL[slot];
+  const item = v.result.build[slot];
+  const copy = PIECE_COPY[slot];
+  const title = item ? shortName(item) : "Sin gráfica dedicada";
+  const price = item ? formatEur(item.specs.price_eur) : "Sin coste";
 
-  renderComponentCard(
-    document.getElementById("component-card"),
-    activeEntry?.item || null,
-    selectedCategory === "gpu" ? result.optionalGpu : null
-  );
+  const summaryCount = SLOT_ORDER.filter((s) => v.result.build[s]).length;
+  const summaryList = state.showSummary
+    ? `<section class="panel summary-open">${configurationList(v.result)}</section>`
+    : "";
 
-  renderCartSummary(document.getElementById("shopping-cart"), {
-    result,
-    selectedCategory,
-    onSelectCategory: (cat) => store.setState({ selectedCategory: cat }),
-    onToggleGpu: () => {
-      const current = store.getState().input;
-      store.setState({ input: { ...current, want_gpu_now: !current.want_gpu_now } });
-    }
-  });
+  return `
+    <section class="screen">
+      ${header(`Tu ordenador · ${label}`)}
+      ${state.notice ? `<div class="notice" role="status">${escapeHtml(state.notice)}</div>` : ""}
+      <div class="split">
+        <section class="panel panel-visual">
+          ${renderSchematic(v.result.build, { highlight: slot, reserveGpu: state.reserveGpu })}
+        </section>
+        <section class="panel panel-detail">
+          <div class="detail-head">
+            <span class="muted">${escapeHtml(label)} · ${escapeHtml(price)}</span>
+            <h1>${escapeHtml(title)}</h1>
+          </div>
+          ${[
+            ["Qué hace", copy.what],
+            ["Dónde va", copy.where],
+            ["Si la cambias más adelante", copy.change],
+            ["Lo que notarás", copy.notice]
+          ]
+            .map(
+              ([heading, text]) => `
+              <div class="detail-block">
+                <span class="muted small">${escapeHtml(heading)}</span>
+                <p>${escapeHtml(text)}</p>
+              </div>`
+            )
+            .join("")}
+          <div class="detail-block">
+            <span class="muted small">${item ? "Cambiar pieza" : "Añadir gráfica"}</span>
+            <div class="alts">${alternativesBlock(state, v, slot)}</div>
+          </div>
+          <div class="screen-footer compact">
+            <button type="button" class="link" data-action="back">Volver a mi ordenador</button>
+            <button type="button" class="cta" data-action="next">Siguiente pieza</button>
+          </div>
+        </section>
+      </div>
+      ${summaryList}
+      <div class="summary-bar">
+        <span>Tu configuración · ${summaryCount} piezas${state.reserveGpu ? " · espacio reservado para gráfica" : ""}</span>
+        <button type="button" class="summary-toggle" data-action="toggle-summary" aria-expanded="${state.showSummary}">
+          <strong>${formatEur(v.result.totals.estimated_eur)}</strong>
+          <span>${state.showSummary ? "Ocultar resumen ↓" : "Ver resumen ↑"}</span>
+        </button>
+      </div>
+    </section>`;
+}
 
-  document.getElementById("toggle-advanced-btn").addEventListener("click", () => {
-    store.setState({ showAdvanced: !store.getState().showAdvanced });
-  });
+// --- Renderizado y eventos ----------------------------------------------------
 
-  document.getElementById("restart-flow-btn").addEventListener("click", () => {
-    store.setState({ phase: 1 });
-  });
+let lastStep = null;
 
-  if (showAdvanced) {
-    document.getElementById("budget-input").addEventListener("change", (e) => {
-      const val = e.target.value ? Number(e.target.value) : null;
-      store.setState({ input: { ...store.getState().input, budget_eur: val } });
-    });
-    document.getElementById("sata-input").addEventListener("change", (e) => {
-      store.setState({ input: { ...store.getState().input, legacy_sata_drives: Number(e.target.value || 0) } });
-    });
-    document.getElementById("light-quiet-check").addEventListener("change", (e) => {
-      store.setState({ input: { ...store.getState().input, prefer_light_quiet: e.target.checked } });
-    });
-    document.getElementById("dvi-check").addEventListener("change", (e) => {
-      store.setState({ input: { ...store.getState().input, monitor_dvi_only: e.target.checked } });
-    });
-    document.getElementById("optical-check").addEventListener("change", (e) => {
-      store.setState({ input: { ...store.getState().input, needs_optical_drive: e.target.checked } });
-    });
+function render(state) {
+  const v = view(state);
+  const screens = {
+    uso: () => screenUso(state),
+    ordenador: () => screenOrdenador(state, v, false),
+    espacio: () => screenEspacio(state, v),
+    final: () => screenOrdenador(state, v, true),
+    pieza: () => screenPieza(state, v)
+  };
+  stage.innerHTML = screens[state.step]();
+  if (lastStep !== state.step) {
+    window.scrollTo({ top: 0 });
+    lastStep = state.step;
   }
 }
 
-function renderState(state) {
-  renderPhaseNav(state.phase);
-  if (state.phase === 1) renderPhase1(state.input);
-  else if (state.phase === 2) renderPhase2(state.input);
-  else renderPhase3(state);
+function nextSlot(state, v) {
+  const order = SLOT_ORDER.filter((s) => s !== "gpu" || v.result.build.gpu);
+  const index = order.indexOf(state.slot);
+  return index >= 0 && index < order.length - 1 ? order[index + 1] : null;
 }
 
-document.querySelectorAll(".phase-pill").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    store.setState({ phase: Number(btn.getAttribute("data-phase")) });
-  });
+const handlers = {
+  goal(d) {
+    const { input } = store.getState();
+    store.setState({
+      input: { ...input, goal: d.value, want_gpu_now: d.value === "office" ? false : input.want_gpu_now },
+      overrides: {}
+    });
+  },
+  go(d) {
+    store.setState({ step: d.to, notice: null, showSummary: false });
+  },
+  reserve(d) {
+    store.setState({ reserveGpu: d.value === "yes" });
+  },
+  "change-use"() {
+    store.setState({ step: "uso", notice: null });
+  },
+  piece(d) {
+    store.setState({ step: "pieza", slot: d.slot, notice: null, showSummary: false });
+  },
+  back() {
+    store.setState({ step: "final", notice: null, showSummary: false });
+  },
+  next() {
+    const state = store.getState();
+    const v = view(state);
+    const following = nextSlot(state, v);
+    if (following) store.setState({ slot: following, notice: null });
+    else store.setState({ step: "final", notice: null, showSummary: false });
+  },
+  "toggle-summary"() {
+    store.setState({ showSummary: !store.getState().showSummary });
+  },
+  alt(d) {
+    applyAlternative(d.slot, Number(d.product));
+  }
+};
+
+function applyAlternative(slot, productId) {
+  const state = store.getState();
+  const v = view(state);
+  const candidate = v.optionsFor(slot).find((p) => p.source.product_id === productId);
+  if (!candidate) return;
+
+  const rebalanced = rebalanceBuild(v.result.build, slot, candidate, v.optionsFor);
+  if (rebalanced.unresolved.length) return;
+
+  const overrides = { ...state.overrides, [slot]: productId };
+  for (const change of rebalanced.changes) {
+    overrides[change.slot] = change.to.source.product_id;
+  }
+
+  const input = slot === "gpu" ? { ...state.input, want_gpu_now: true } : state.input;
+  const changedLabels = rebalanced.changes.map((c) => SLOT_LABEL[c.slot].toLowerCase());
+  const notice = changedLabels.length
+    ? `Pieza cambiada: ${shortName(candidate)}. También se ha cambiado ${changedLabels.join(" y ")} para que encaje.`
+    : `Pieza cambiada: ${shortName(candidate)}.`;
+
+  store.setState({ overrides, input, step: "final", notice, showSummary: false });
+}
+
+stage.addEventListener("click", (event) => {
+  const part = event.target.closest(".schematic-part");
+  if (part) {
+    handlers.piece({ slot: part.dataset.slot });
+    return;
+  }
+  const control = event.target.closest("[data-action]");
+  if (!control || control.disabled) return;
+  const action = handlers[control.dataset.action];
+  if (action) action(control.dataset);
 });
 
-store.subscribe(renderState);
-renderState(store.getState());
+stage.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const part = event.target.closest?.(".schematic-part");
+  if (!part) return;
+  event.preventDefault();
+  handlers.piece({ slot: part.dataset.slot });
+});
+
+store.subscribe(render);
+render(store.getState());

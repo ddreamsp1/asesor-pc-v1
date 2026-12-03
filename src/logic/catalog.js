@@ -59,3 +59,26 @@ export function createPartResolver({ components = [], priceCatalog = {} } = {}) 
     lastCheckedAt: priceCatalog.last_checked_at || null
   };
 }
+
+// Devuelve una copia del catálogo en la que el producto indicado pasa a ser el preferido de su hueco.
+// `preferred` es { [componentId]: productId }.
+export function preferProducts(priceCatalog = {}, preferred = {}) {
+  const options = { ...(priceCatalog.component_options || {}) };
+  for (const [componentId, productId] of Object.entries(preferred)) {
+    const current = options[componentId] || [];
+    options[componentId] = [productId, ...current.filter((id) => id !== productId)];
+  }
+  return { ...priceCatalog, component_options: options };
+}
+
+// Piezas resueltas disponibles para un hueco, en orden de preferencia del catálogo.
+export function candidatesFor(componentId, { components = [], priceCatalog = {} } = {}) {
+  const ids = priceCatalog.component_options?.[componentId] || [];
+  return ids
+    .map((id) => {
+      const catalogWithPreference = preferProducts(priceCatalog, { [componentId]: id });
+      const part = createPartResolver({ components, priceCatalog: catalogWithPreference }).resolve(componentId);
+      return part?.source?.product_id === id ? part : null;
+    })
+    .filter(Boolean);
+}
