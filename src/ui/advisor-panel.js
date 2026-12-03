@@ -1,5 +1,5 @@
 import catalog from "../data/components.json" with { type: "json" };
-import lifeProducts from "../data/life-informatica-products.json" with { type: "json" };
+import priceCatalog from "../data/catalog.json" with { type: "json" };
 import presetsData from "../data/presets.json" with { type: "json" };
 import { buildConfiguration } from "../logic/advisor.js";
 import { createStore } from "../logic/state.js";
@@ -7,6 +7,7 @@ import { getMinimalIllustration } from "./illustrations.js";
 import { renderPcDiagram } from "./pc-diagram.js";
 import { renderComponentCard } from "./component-card.js";
 import { renderCartSummary } from "./cart-summary.js";
+import { escapeHtml, formatEur } from "./format.js";
 
 const store = createStore({
   input: { ...presetsData.presets[0].input },
@@ -16,26 +17,6 @@ const store = createStore({
 });
 
 const stageViewEl = document.getElementById("stage-view");
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (character) => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    return entities[character];
-  });
-}
-
-function formatEur(value) {
-  return `${Number(value).toLocaleString("es-ES", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })} €`;
-}
 
 function renderPhaseNav(activePhase) {
   document.querySelectorAll(".phase-pill").forEach((btn) => {
@@ -134,9 +115,9 @@ function renderPhase1(input) {
 
 function renderPhase2(input) {
   const modeEssential = !input.want_gpu_now;
-  const gpuProductIds = lifeProducts.component_options?.["gpu-local-ai"] || [];
+  const gpuProductIds = priceCatalog.component_options?.["gpu-local-ai"] || [];
   const gpuProducts = gpuProductIds
-    .map((id) => lifeProducts.products?.[String(id)])
+    .map((id) => priceCatalog.products?.[String(id)])
     .filter(Boolean);
   const availableGpu = gpuProducts.find((product) => product.in_stock) || gpuProducts[0];
   const gpuPriceLabel =
@@ -149,7 +130,7 @@ function renderPhase2(input) {
     availableGpu?.in_stock === false
       ? "Alternativas sin stock"
       : availableGpu?.in_stock === true
-        ? "Precio consultado en Life Informàtica"
+        ? "Precio de demostración"
         : "Disponibilidad no consultada";
   const gpuModel = availableGpu?.name || "tarjeta gráfica dedicada";
   const gpuVram = availableGpu?.specs?.vram_gb;
@@ -224,7 +205,7 @@ function renderPhase2(input) {
 }
 
 function renderPhase3(state) {
-  const result = buildConfiguration(state.input, { ...catalog, lifeProducts });
+  const result = buildConfiguration(state.input, { ...catalog, priceCatalog });
   const { input, selectedCategory, showAdvanced } = state;
 
   const categories = [

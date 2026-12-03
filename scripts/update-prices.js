@@ -4,8 +4,8 @@ import path from "node:path";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
-const sourcePath = path.join(rootDir, "src", "data", "life-informatica-sources.json");
-const snapshotPath = path.join(rootDir, "src", "data", "life-informatica-products.json");
+const sourcePath = path.join(rootDir, "src", "data", "catalog-source.json");
+const snapshotPath = path.join(rootDir, "src", "data", "catalog.json");
 const source = JSON.parse(await readFile(sourcePath, "utf8"));
 const productIds = [
   ...new Set([
@@ -15,8 +15,8 @@ const productIds = [
 ];
 const endpoint = new URL(source.base_url);
 
-if (endpoint.protocol !== "https:" || endpoint.hostname !== "lifeinformatica.com") {
-  throw new Error("La fuente de precios debe ser la API oficial de Life Informàtica.");
+if (endpoint.protocol !== "https:") {
+  throw new Error("La fuente de precios debe usar HTTPS.");
 }
 
 endpoint.searchParams.set("include", productIds.join(","));
@@ -28,12 +28,12 @@ const response = await fetch(endpoint, {
 });
 
 if (!response.ok) {
-  throw new Error(`Life Informàtica respondió con HTTP ${response.status}.`);
+  throw new Error(`La fuente de precios respondió con HTTP ${response.status}.`);
 }
 
 const responseProducts = await response.json();
 if (!Array.isArray(responseProducts)) {
-  throw new Error("La respuesta de Life Informàtica no tiene el formato esperado.");
+  throw new Error("La respuesta de la fuente de precios no tiene el formato esperado.");
 }
 
 const decodeEntities = (text) =>
@@ -56,18 +56,8 @@ for (const item of responseProducts) {
     Number.isFinite(parsedPrice) && parsedPrice > 0 && Number.isInteger(minorUnit)
       ? parsedPrice / 10 ** minorUnit
       : null;
-  let url = null;
-  try {
-    const productUrl = new URL(item.permalink);
-    if (productUrl.protocol === "https:" && productUrl.hostname === "lifeinformatica.com") {
-      url = productUrl.href;
-    }
-  } catch {
-    url = null;
-  }
-
-  if (!item.id || !item.name || !url || typeof item.is_in_stock !== "boolean") {
-    throw new Error(`La ficha de Life Informàtica ${item.id ?? "(sin ID)"} está incompleta.`);
+  if (!item.id || !item.name || typeof item.is_in_stock !== "boolean") {
+    throw new Error(`La ficha ${item.id ?? "(sin ID)"} está incompleta.`);
   }
 
   const weight = Number.parseFloat(item.weight);
@@ -82,7 +72,6 @@ for (const item of responseProducts) {
     name: decodeEntities(item.name).replace(/<[^>]*>/g, "").trim(),
     sku: typeof item.sku === "string" ? item.sku : "",
     brand: source.brands[String(item.id)] || "",
-    url,
     price_eur: price,
     in_stock: item.is_in_stock,
     weight_kg: Number.isFinite(weight) && weight > 0 ? weight : null,
@@ -97,8 +86,6 @@ if (missingIds.length) {
 }
 
 const snapshot = {
-  retailer: "Life Informàtica",
-  source_url: "https://lifeinformatica.com/",
   last_checked_at: new Date().toISOString(),
   component_options: source.component_options,
   future_options: source.future_options || {},

@@ -1,4 +1,5 @@
 import { getMinimalIllustration } from "./illustrations.js";
+import { escapeHtml } from "./format.js";
 
 const categoryLabels = {
   cpu: "Procesador",
@@ -71,19 +72,6 @@ const metricDefinitions = {
     ["board_power_watts", "Potencia de tarjeta (TBP)", "W"]
   ]
 };
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (character) => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    return entities[character];
-  });
-}
 
 function formatMetric(value, unit, category, key) {
   if (typeof value === "boolean") return value ? "Sí" : "No";
@@ -171,15 +159,6 @@ function renderFutureUpgrade(source, currentPrice) {
   const future = source?.future_products?.find((product) => !product.in_stock);
   if (!future) return "";
 
-  let futureSourceLink = "";
-  try {
-    const url = new URL(future.url);
-    if (url.protocol === "https:" && url.hostname === "lifeinformatica.com") {
-      futureSourceLink = `<a class="component-source-link" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">Ver ficha de la posible mejora</a>`;
-    }
-  } catch {
-    futureSourceLink = "";
-  }
 
   const priceDelta =
     typeof future.price_eur === "number" && typeof currentPrice === "number"
@@ -208,7 +187,6 @@ function renderFutureUpgrade(source, currentPrice) {
       <p><strong>Impacto de precio:</strong> ${escapeHtml(deltaLabel)}.</p>
       <p><strong>Impacto técnico:</strong> ${gpuChange}${vramChange} No hay un benchmark comparable publicado aquí, así que no se estima el porcentaje de mejora.</p>
       <p class="component-data-note">La disponibilidad y el precio pueden cambiar antes de que vuelva a estar disponible.</p>
-      ${futureSourceLink}
     </aside>
   `;
 }
@@ -235,17 +213,6 @@ export function renderComponentCard(container, item, optionalItem) {
       : source.in_stock === false
         ? "Sin stock"
         : "Stock no consultado";
-  let sourceLink = "";
-  if (source.url) {
-    try {
-      const url = new URL(source.url);
-      if (url.protocol === "https:" && url.hostname === "lifeinformatica.com") {
-        sourceLink = `<a class="component-source-link" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">Ver ficha en Life Informàtica</a>`;
-      }
-    } catch {
-      sourceLink = "";
-    }
-  }
   const brand = source.brand || item.brand;
   const purpose = item.what_it_does || "Función del componente no especificada.";
   const priceLabel =
@@ -289,7 +256,6 @@ export function renderComponentCard(container, item, optionalItem) {
           <strong>${priceLabel}</strong>
           <span class="component-stock ${source.in_stock === false ? "out-of-stock" : ""}">${stockLabel}</span>
         </div>
-        ${sourceLink}
       </footer>
     </article>
   `;

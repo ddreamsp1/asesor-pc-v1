@@ -1,4 +1,4 @@
-name: Actualizar precios de Life Informàtica
+name: Actualizar precios demo
 
 on:
   workflow_dispatch:
@@ -20,17 +20,17 @@ jobs:
           node-version: 22
 
       - name: Consultar precios y disponibilidad
-        run: node scripts/update-life-prices.js
+        run: node scripts/update-prices.js
 
       - name: Publicar el catálogo actualizado
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- src/data/life-informatica-products.json; then
+          if git diff --quiet -- src/data/catalog.json; then
             echo "El catálogo no ha cambiado."
           else
-            git add src/data/life-informatica-products.json
-            git commit -m "Update Life Informatica price snapshot" \
+            git add src/data/catalog.json
+            git commit -m "Update demo price catalog" \
               -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
             git push origin HEAD:main
           fi

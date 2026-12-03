@@ -1,24 +1,5 @@
 import { getMinimalIllustration } from "./illustrations.js";
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (character) => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    return entities[character];
-  });
-}
-
-function formatEur(value) {
-  return `${Number(value).toLocaleString("es-ES", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })} €`;
-}
+import { escapeHtml, formatEur } from "./format.js";
 
 export function renderCartSummary(container, { result, selectedCategory, onSelectCategory, onToggleGpu }) {
   const activeItems = result.activeItems || [];
@@ -120,15 +101,15 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
 
     <div class="cart-price-refresh">
       <div>
-        <strong>Precios de Life Informàtica</strong>
+        <strong>Precios de demostración</strong>
         <span>Última consulta: ${checkedAt}</span>
       </div>
       <a
         class="cart-update-button"
-        href="https://github.com/ddreamsp1/asesor-pc-v1/actions/workflows/update-life-prices.yml"
+        href="https://github.com/ddreamsp1/asesor-pc-v1/actions/workflows/update-prices.yml"
         target="_blank"
         rel="noopener noreferrer"
-      >Obtener últimos precios <span aria-hidden="true">↗</span></a>
+      >Actualizar precios demo <span aria-hidden="true">↗</span></a>
       <p>En GitHub, selecciona <strong>Run workflow</strong>. Al terminar, vuelve a cargar esta página.</p>
     </div>
 
@@ -160,7 +141,7 @@ export function renderCartSummary(container, { result, selectedCategory, onSelec
         <strong>${formatEur(totalEur)}</strong>
       </div>
       <div class="cart-budget-line">${budgetLine}</div>
-      <p class="cart-disclaimer">Precios y existencias consultados en Life Informàtica; pueden cambiar antes de comprar. Envío excluido. La potencia es una estimación a partir de especificaciones, no una medición del enchufe. Esta demo no procesa compras.</p>
+      <p class="cart-disclaimer">Precios y existencias de demostración; no se actualizan en tiempo real. Envío excluido. La potencia es una estimación a partir de especificaciones, no una medición del enchufe. Esta demo no procesa compras.</p>
     </div>
   `;
 

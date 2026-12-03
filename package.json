@@ -3,7 +3,7 @@
   "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "Configurador estático de PC con esquema 2D, fichas medibles y precios de Life Informàtica actualizables mediante GitHub Actions.",
+  "description": "Configurador estático de PC con esquema 2D, fichas medibles y precios de demostración actualizables mediante GitHub Actions.",
   "scripts": {
     "eval": "node evals/runner.js"
   }

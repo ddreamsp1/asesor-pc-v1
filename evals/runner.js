@@ -3,78 +3,93 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildConfiguration } from "../src/logic/advisor.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "..");
+const evalsDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(evalsDir, "..");
 
-const catalog = JSON.parse(
-  fs.readFileSync(path.join(rootDir, "src/data/components.json"), "utf8")
-);
-const cases = JSON.parse(
-  fs.readFileSync(path.join(__dirname, "cases.json"), "utf8")
-);
+const readJson = (filePath) => JSON.parse(fs.readFileSync(filePath, "utf8"));
 
-let failed = 0;
+const catalog = {
+  ...readJson(path.join(rootDir, "src/data/components.json")),
+  priceCatalog: readJson(path.join(rootDir, "src/data/catalog.json"))
+};
+const cases = readJson(path.join(evalsDir, "cases.json"));
 
-function checkToneAndFormat(item) {
-  const requiredFields = [
-    "id",
-    "category",
-    "name",
-    "location_in_case",
-    "what_it_does",
-    "upgrade_note"
-  ];
-  for (const field of requiredFields) {
-    if (!item[field] || String(item[field]).trim().length < 5) {
-      return `Campo vacío o muy corto en ${item.id || "pieza"}: ${field}`;
+const VALID_CATEGORIES = new Set([
+  "cpu",
+  "motherboard",
+  "ram",
+  "storage",
+  "cooler",
+  "psu",
+  "case",
+  "gpu"
+]);
+const REQUIRED_TEXT_FIELDS = ["id", "name", "location_in_case", "what_it_does", "upgrade_note"];
+const REQUIRED_TRADEOFFS = ["power", "size", "price_tier", "heat", "noise"];
+const MIN_TEXT_LENGTH = 5;
+
+function checkComponentFormat(item) {
+  const label = item.id || "pieza";
+
+  if (!VALID_CATEGORIES.has(item.category)) {
+    return `Categoría no válida en ${label}: ${item.category}`;
+  }
+  for (const field of REQUIRED_TEXT_FIELDS) {
+    if (!item[field] || String(item[field]).trim().length < MIN_TEXT_LENGTH) {
+      return `Campo vacío o muy corto en ${label}: ${field}`;
     }
   }
-  const t = item.tradeoffs || {};
-  for (const k of ["power", "size", "price_tier", "heat", "noise"]) {
-    if (!t[k]) {
-      return `Falta tradeoff '${k}' en ${item.id}`;
+  const tradeoffs = item.tradeoffs || {};
+  for (const key of REQUIRED_TRADEOFFS) {
+    if (!tradeoffs[key]) {
+      return `Falta tradeoff '${key}' en ${label}`;
     }
   }
   return null;
 }
 
-for (const item of catalog.components) {
-  const err = checkToneAndFormat(item);
-  if (err) {
-    console.error("FAIL [format]:", err);
-    failed++;
-  }
-}
+function checkCase(testCase) {
+  const result = buildConfiguration(testCase.input, catalog);
+  const codes = result.alerts.map((alert) => alert.code);
+  const errors = [];
 
-for (const testCase of cases) {
-  const res = buildConfiguration(testCase.input, catalog);
-  const codes = res.alerts.map((a) => a.code);
-
-  for (const expectedCode of testCase.expectAlertCodes || []) {
-    if (!codes.includes(expectedCode)) {
-      console.error(
-        `FAIL [${testCase.id}]: se esperaba alerta ${expectedCode}, pero se obtuvo [${codes.join(", ")}]`
-      );
-      failed++;
+  for (const expected of testCase.expectAlertCodes || []) {
+    if (!codes.includes(expected)) {
+      errors.push(`se esperaba alerta ${expected}, pero se obtuvo [${codes.join(", ")}]`);
     }
   }
 
-  if (
-    typeof testCase.expectAssumptionsCountMin === "number" &&
-    res.assumptions.length < testCase.expectAssumptionsCountMin
-  ) {
-    console.error(
-      `FAIL [${testCase.id}]: se esperaban al menos ${testCase.expectAssumptionsCountMin} supuestos, hubo ${res.assumptions.length}`
-    );
-    failed++;
+  const minAssumptions = testCase.expectAssumptionsCountMin;
+  if (typeof minAssumptions === "number" && result.assumptions.length < minAssumptions) {
+    errors.push(`se esperaban al menos ${minAssumptions} supuestos, hubo ${result.assumptions.length}`);
   }
 
-  console.log(`PASS [${testCase.id}] -> ${res.totals.estimated_eur} EUR | alertas: [${codes.join(", ")}]`);
+  return {
+    errors,
+    summary: `${result.totals.estimated_eur} EUR | alertas: [${codes.join(", ")}]`
+  };
 }
 
-if (failed > 0) {
-  console.error(`\nTotal fallos: ${failed}`);
-  process.exit(1);
-} else {
-  console.log(`\nTodos los evals (${cases.length} casos + formato de catálogo) pasaron.`);
+const formatErrors = catalog.components
+  .map((item) => checkComponentFormat(item))
+  .filter(Boolean)
+  .map((message) => `FAIL [format]: ${message}`);
+
+const caseErrors = [];
+for (const testCase of cases) {
+  const { errors, summary } = checkCase(testCase);
+  if (errors.length) {
+    caseErrors.push(...errors.map((message) => `FAIL [${testCase.id}]: ${message}`));
+  } else {
+    console.log(`PASS [${testCase.id}] -> ${summary}`);
+  }
 }
+
+const failures = [...formatErrors, ...caseErrors];
+for (const message of failures) console.error(message);
+
+if (failures.length > 0) {
+  console.error(`\nTotal fallos: ${failures.length}`);
+  process.exit(1);
+}
+console.log(`\nTodos los evals (${cases.length} casos + formato de catálogo) pasaron.`);
