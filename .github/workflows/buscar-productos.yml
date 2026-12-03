@@ -1,0 +1,34 @@
+name: Buscar productos demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      termino:
+        description: "Texto a buscar en la tienda (p. ej. Intel Core i5 1700)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Buscar en la tienda
+        env:
+          TERMINO: ${{ inputs.termino }}
+        run: |
+          node scripts/search-products.js "$TERMINO" | tee resultados.md
+          {
+            echo "## Resultados para \"$TERMINO\""
+            cat resultados.md
+          } >> "$GITHUB_STEP_SUMMARY"
