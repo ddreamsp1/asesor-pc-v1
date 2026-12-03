@@ -3,6 +3,8 @@
 
 export const SLOT_ORDER = ["cpu", "motherboard", "ram", "storage", "cooler", "psu", "case", "gpu"];
 
+export const SLOT_NUMBER = Object.fromEntries(SLOT_ORDER.map((slot, index) => [slot, index + 1]));
+
 export const SLOT_LABEL = {
   cpu: "Procesador",
   motherboard: "Placa base",

@@ -12,11 +12,14 @@ import { candidatesFor } from "../logic/catalog.js";
 import { rebalanceBuild } from "../logic/compatibility.js";
 import { createStore } from "../logic/state.js";
 import { renderSchematic } from "./schematic.js";
-import { PIECE_COPY, SLOT_LABEL, SLOT_ORDER } from "./piece-copy.js";
+import { PIECE_COPY, SLOT_LABEL, SLOT_NUMBER, SLOT_ORDER } from "./piece-copy.js";
+import { impactLines } from "../logic/impact.js";
 import { iconFor } from "./icons.js";
 import { escapeHtml, formatEur } from "./format.js";
 
 const CATALOG = { components: components.components ?? components, priceCatalog };
+
+const GOAL_CONTEXT_ALERT = "NO_DEDICATED_GPU_FOR_HEAVY_TASK";
 
 const GOALS = [
   { id: "office", title: "Trabajo y ofimática", desc: "Navegar, documentos y varias ventanas a la vez. Silencioso y de bajo consumo." },
@@ -71,7 +74,7 @@ function noticeBanner(state) {
 }
 
 function alertsList(result) {
-  const items = result.alerts.slice(0, 3);
+  const items = result.alerts.filter((a) => a.code !== GOAL_CONTEXT_ALERT).slice(0, 3);
   if (!items.length) return "";
   return `<ul class="notes">${items
     .map((a) => `<li class="note note-${escapeHtml(a.level)}">${escapeHtml(a.message)}</li>`)
@@ -112,15 +115,15 @@ function cartRow(slot, result, selectedSlot) {
     return `
       <button type="button" class="cart-row is-empty ${selected ? "is-selected" : ""}" data-action="piece" data-slot="${slot}">
         <span class="icon">${iconFor(slot)}</span>
-        <span class="cart-text"><span class="cat">${SLOT_LABEL[slot]}</span><span class="model">Sin gráfica dedicada · añadir opcional</span></span>
+        <span class="cart-text"><span class="cat">${SLOT_NUMBER[slot]}. ${SLOT_LABEL[slot]}</span><span class="model">Sin gráfica dedicada · añadir opcional</span></span>
         <span class="cart-price muted">—</span>
       </button>`;
   }
   return `
     <button type="button" class="cart-row ${selected ? "is-selected" : ""}" data-action="piece" data-slot="${slot}">
       <span class="icon">${iconFor(slot)}</span>
-      <span class="cart-text"><span class="cat">${SLOT_LABEL[slot]}</span><span class="model">${escapeHtml(modelLine(part))}</span></span>
-      <span class="cart-price">${formatEur(part.specs.price_eur)}</span>
+      <span class="cart-text"><span class="cat">${SLOT_NUMBER[slot]}. ${SLOT_LABEL[slot]}</span><span class="model">${escapeHtml(modelLine(part))}</span></span>
+      <span class="cart-price price-value">${formatEur(part.specs.price_eur)}</span>
     </button>`;
 }
 
@@ -178,7 +181,7 @@ function alternativesBlock(v, slot) {
               <span class="alt-name">${escapeHtml(modelLine(candidate))}</span>
               <span class="muted small">Pieza actual</span>
             </div>
-            <div class="alt-prices"><span class="alt-price">${formatEur(candidate.specs.price_eur)}</span></div>
+            <div class="alt-prices"><span class="alt-price price-value">${formatEur(candidate.specs.price_eur)}</span></div>
             <span></span>
           </div>`;
       }
@@ -190,10 +193,11 @@ function alternativesBlock(v, slot) {
           <div class="alt-info">
             <span class="alt-name">${escapeHtml(modelLine(candidate))}</span>
             <span class="muted small">${escapeHtml(alternativeStatus(rebalanced))}</span>
+            <ul class="impact">${impactLines(slot, current, candidate).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
           </div>
           <div class="alt-prices">
-            <span class="alt-price">Pieza ${formatEur(candidate.specs.price_eur)}</span>
-            <span class="muted small">Equipo completo ${formatEur(teamTotal)}</span>
+            <span class="alt-price price-value">Pieza ${formatEur(candidate.specs.price_eur)}</span>
+            <span class="muted small">Equipo completo <span class="price-value">${formatEur(teamTotal)}</span></span>
           </div>
           <button type="button" class="pill" data-action="alt" data-slot="${slot}" data-product="${candidate.source.product_id}" ${blocked ? "disabled" : ""}>Elegir</button>
         </div>`;
@@ -225,7 +229,7 @@ function explainPanel(state, v) {
       <div class="explain-head">
         <span class="icon icon-lg">${iconFor(slot)}</span>
         <div class="explain-title">
-          <span class="cat">${SLOT_LABEL[slot]}</span>
+          <span class="cat">${SLOT_NUMBER[slot]}. ${SLOT_LABEL[slot]}</span>
           <h2>${escapeHtml(title)}</h2>
           <span class="muted small">${escapeHtml(pieceLine)}</span>
         </div>
@@ -255,11 +259,26 @@ function explainPanel(state, v) {
     </section>`;
 }
 
+function profileBlock(state, v) {
+  const goal = GOALS.find((g) => g.id === state.input.goal)?.title || GOALS[0].title;
+  const gpuState = v.result.build.gpu ? "Con gráfica dedicada" : "Sin gráfica dedicada";
+  const note = v.result.alerts.find((a) => a.code === GOAL_CONTEXT_ALERT);
+  return `
+    <div class="profile">
+      <div class="profile-head">
+        <span class="profile-goal">Tu equipo · ${escapeHtml(goal)}</span>
+        <span class="profile-gpu">${gpuState}</span>
+      </div>
+      ${note ? `<p class="profile-note">${escapeHtml(note.message)}</p>` : ""}
+    </div>`;
+}
+
 function screenEquipo(state, v, stepLabel) {
   return `
     <section class="screen">
       ${pageHeader(stepLabel)}
       ${noticeBanner(state)}
+      ${profileBlock(state, v)}
       <div class="equipo">
         <div class="equipo-main">
           <section class="panel panel-visual">

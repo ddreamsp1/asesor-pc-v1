@@ -151,8 +151,34 @@ h1, h2, p { margin: 0; }
 .alt-price { font-size: 15px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 
+/* Precios en gris oscuro; el total se mantiene en negro */
+.price-value { color: #515154; }
+
+/* Aviso de demo: banner destacado, siempre visible */
+.demo-banner {
+  background: #ffd60a;
+  color: #1d1d1f;
+  padding: 14px 24px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.4;
+  border-bottom: 2px solid #1d1d1f;
+}
+.demo-banner strong { font-size: 19px; letter-spacing: 0.02em; text-transform: uppercase; }
+
+/* Tipo de equipo y aviso de contexto junto al esquema */
+.profile { background: var(--card); border-radius: var(--radius-md); padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.profile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.profile-goal { font-size: 18px; font-weight: 600; }
+.profile-gpu { font-size: 14px; color: var(--muted); }
+.profile-note { font-size: 15px; line-height: 1.45; color: var(--warn); }
+
+/* Impacto de cada alternativa */
+.impact { margin: 6px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
 /* Cabecera fija con contexto y aviso de demo */
-.site-header { position: sticky; top: 0; z-index: 20; background: rgba(245, 245, 247, 0.94); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
+.top-sticky { position: sticky; top: 0; z-index: 30; }
+.site-header { position: relative; background: rgba(245, 245, 247, 0.94); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
 .site-header-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px 6px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .site-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .context { font-size: 14px; color: var(--muted); }
@@ -164,8 +190,9 @@ h1, h2, p { margin: 0; }
 
 /* Equipo: esquema + explicación a la izquierda, carrito fijo a la derecha */
 .equipo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.panel-cart { top: 170px; }
 .equipo-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.panel-cart { position: sticky; top: 120px; display: flex; flex-direction: column; gap: 10px; padding: 24px; }
+.panel-cart { position: sticky; top: 170px; display: flex; flex-direction: column; gap: 10px; padding: 24px; }
 .cart-list { display: flex; flex-direction: column; gap: 4px; }
 .cart-row {
   display: grid;

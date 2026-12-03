@@ -2,7 +2,7 @@
 // Las coordenadas vienen del diseño aprobado (viewBox 760 × 560).
 
 import { escapeHtml } from "./format.js";
-import { SLOT_LABEL } from "./piece-copy.js";
+import { SLOT_LABEL, SLOT_NUMBER } from "./piece-copy.js";
 
 const LABEL_POS = {
   cpu: { side: "left", y: 234, leaderY: 229 },
@@ -29,8 +29,9 @@ const LEADER_END = {
 const SHAPE_STYLE = { fill: "#aeaeb2" };
 
 function labelFor(slot, built, reserveGpu) {
-  if (slot === "gpu" && !built) return reserveGpu ? "Espacio para gráfica" : "Añadir gráfica";
-  return SLOT_LABEL[slot];
+  const number = SLOT_NUMBER[slot];
+  if (slot === "gpu" && !built) return `${number} · ${reserveGpu ? "Espacio para gráfica" : "Añadir gráfica"}`;
+  return `${number} · ${SLOT_LABEL[slot]}`;
 }
 
 function partGroup(slot, shapes, label, { highlight, interactive, built, reserveGpu }) {
