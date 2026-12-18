@@ -1,6 +1,7 @@
 {
   "name": "asesor-pc-v1",
   "version": "0.6.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Configurador estático de PC con esquema 2D, fichas medibles y precios de demostración actualizables mediante GitHub Actions.",

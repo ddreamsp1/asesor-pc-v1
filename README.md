@@ -23,3 +23,7 @@ Los precios solo se actualizan manualmente. En el resumen de compra, pulsa **Act
 También se puede iniciar desde GitHub: **Actions → Actualizar precios demo → Run workflow**. La acción consulta solo los IDs incluidos en `src/data/catalog-source.json`, valida la respuesta y actualiza `src/data/catalog.json`. No se guarda ningún token en la web. Si falla la consulta, el snapshot existente no se sobrescribe.
 
 Los precios y el stock son de demostración: pueden no reflejar el momento actual y no deben usarse para comprar.
+
+## Licencia
+
+El código está bajo licencia [MIT](./LICENSE). Los nombres de marcas y productos del catálogo pertenecen a sus respectivos titulares.
